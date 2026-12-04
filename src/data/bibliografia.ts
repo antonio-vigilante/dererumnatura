@@ -341,6 +341,17 @@ export const bibliografia: VoceBibliografia[] = [
     editore: 'Sellerio',
   },
   {
+    chiave: 'cornford1934',
+    autore: 'Francis Macdonald Cornford',
+    anno: 1934,
+    titolo: 'Innumerable Worlds in Presocratic Philosophy',
+    tipo: 'articolo',
+    sezione: 'studi',
+    rivista: '«The Classical Quarterly»',
+    volume: '28, 1',
+    pagine: '1-16',
+  },
+  {
     chiave: 'farrell2020',
     autore: 'Joseph Farrell',
     anno: 2020,
