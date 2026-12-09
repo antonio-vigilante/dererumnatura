@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisione – De rerum natura II 1077-1089</title>
+<style>
+  :root {
+    --ink: #222; --muted: #666; --line: #e3ded4; --bg: #fbfaf7;
+    --red: #b3261e; --amber: #a86400; --green: #2e6b3a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.55 Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); margin: 0 0 1.5rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .75rem; padding-bottom: .3rem;
+       border-bottom: 2px solid currentColor; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 .count { font-size: .85rem; font-weight: normal; font-family: system-ui, sans-serif; }
+  h2.urgente { color: var(--red); }
+  h2.importante { color: var(--amber); }
+  h2.minore { color: var(--green); }
+  .sintesi { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.25rem; }
+  .sintesi p { margin: .4rem 0; }
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { background: #fff; border: 1px solid var(--line); border-radius: 6px;
+                margin: .6rem 0; padding: .8rem 1rem; }
+  ul.check li.done { opacity: .5; }
+  ul.check li.done .tit { text-decoration: line-through; }
+  .tit .ref { font-weight: normal; }
+  label.head { display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; }
+  input[type=checkbox] { margin-top: .35rem; width: 1.05rem; height: 1.05rem; flex: none; }
+  .tit { font-weight: bold; }
+  .ref { font-family: system-ui, sans-serif; font-size: .78rem; color: var(--muted);
+         border: 1px solid var(--line); border-radius: 3px; padding: 0 .35rem; margin-left: .3rem; white-space: nowrap; }
+  .body { margin: .35rem 0 0 1.75rem; }
+  .body p { margin: .35rem 0; }
+  .la { font-style: italic; }
+  .prop { background: #f4f1ea; border-left: 3px solid var(--line); padding: .4rem .7rem; margin: .4rem 0; }
+  pre.verso { font: inherit; white-space: pre-wrap; margin: .3rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0; background: #fff; }
+  td, th { border: 1px solid var(--line); padding: .35rem .6rem; vertical-align: top; text-align: left; }
+  th { font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted); font-weight: normal; }
+  .nota { color: var(--muted); font-size: .92rem; }
+  button { font: .85rem system-ui, sans-serif; padding: .3rem .7rem; border: 1px solid var(--line);
+           background: #fff; border-radius: 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>Revisione: Lucrezio, <i>De rerum natura</i> II 1077-1089</h1>
+<p class="sub">Revisione del file <code>02_1077-1089.md</code> («Nulla in natura è unico») · 9 dicembre 2026</p>
+
+<div class="sintesi">
+  <p><strong>Giudizio complessivo.</strong> La prima metà (1077-1083) è solida: versi regolari, lessico sobrio, resa fedele dell'argomento. I problemi si concentrano nella conclusione (1084-1089), che è proprio la parte dove si regge l'argomento: c'è un'omissione (<span class="la">caelum</span>), un fraintendimento (<span class="la">magis</span>), il nesso causale (<span class="la">quandoquidem</span>) è andato perso e c'è un verso ipometro. Il file, poi, non ha ancora la struttura degli altri passi e così il sito non lo può compilare.</p>
+  <p class="nota">Le spunte si salvano in questo browser (localStorage). <button id="reset">Azzera le spunte</button></p>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="urgente">1 · Urgente <span class="count" data-group="u"></span></h2>
+<ul class="check" data-group="u">
+
+<li id="u1"><label class="head"><input type="checkbox"><span><span class="tit">Dare al file la struttura degli altri passi</span><span class="ref">file</span></span></label>
+<div class="body">
+  <p>Mancano il frontmatter YAML e le chiavi <code>latino:</code>, <code>italiano:</code>, <code>note:</code>: ora ci sono solo due elenchi markdown preceduti dal titolo «Nulla in natura è unico*» (con un asterisco spurio). Così com'è, la collection di Astro non lo valida.</p>
+  <div class="prop"><pre class="verso">---
+libro: 2
+titolo: "Nulla in natura è unico"
+versi: "1077-1089"
+versoIniziale: 1077
+ordine: 41
+sommario: ""
+temi: [...]
+traduttore: "Antonio Vigilante"
+fonteLatino: "Cyril Bailey"
+ultimaRevisione: "..."
+latino:
+ - ...
+italiano:
+ - ...
+note:
+  - n: 1
+    lingua: "la"
+    testo: >
+     ...
+---</pre></div>
+  <p class="nota">Già che ci sei: togli il doppio spazio in <code>-  "{1080}sint genere…</code> e gli spazi finali (i due spazi markdown) alla fine dei versi italiani.</p>
+</div></li>
+
+<li id="u2"><label class="head"><input type="checkbox"><span><span class="tit">La nota [1] è richiamata ma non c'è</span><span class="ref">v. 1081</span></span></label>
+<div class="body">
+  <p>Dopo «la stirpe degli umani» c'è il richiamo <code>[1]</code>, ma il testo della nota manca. Presumibilmente doveva riguardare <span class="la">geminam prolem</span> (vedi il punto I1): o scrivi la nota o togli il richiamo.</p>
+</div></li>
+
+<li id="u3"><label class="head"><input type="checkbox"><span><span class="tit">Omesso <span class="la">caelum</span></span><span class="ref">v. 1084</span></span></label>
+<div class="body">
+  <p><span class="la">Quapropter <b>caelum</b> simili ratione fatendumst / terramque et solem lunam mare…</span>: il cielo è il primo termine dell'elenco ed è quello che conta di più, perché <span class="la">caelum</span> qui vale praticamente «mondo», che è l'oggetto di tutta la sezione 1023-1089. Nella traduzione si legge solo «la terra e il sole e il mare / e la luna».</p>
+  <p>Proposta: vedi la riscrittura di 1084-1089 in fondo alla pagina.</p>
+</div></li>
+
+<li id="u4"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">magis</span> reso con «ancor più», e un futuro che nel latino non c'è</span><span class="ref">v. 1086</span></span></label>
+<div class="body">
+  <p><span class="la">non esse unica, sed numero magis innumerali</span>: <span class="la">sed … magis</span> significa «ma piuttosto», in correlazione con la negazione, e non ha valore comparativo. «Ancor più innumeri» è un errore, e logicamente non regge (più innumerevoli di cosa?). In più «saranno» introduce un futuro che nel testo non c'è: <span class="la">esse</span> è presente, come il resto della frase.</p>
+  <p>Si perde anche la figura etimologica <span class="la">numero … innumerali</span>, che si può conservare: «innumeri di numero».</p>
+  <p>Anche la metrica non torna: «sóno ùniche, e anzi ancor più innùmeri», con le sinalefe normali, ha l'ultimo accento in 8ª posizione (è un novenario sdrucciolo). Per farne un endecasillabo servono due dialefi forzate.</p>
+</div></li>
+
+<li id="u5"><label class="head"><input type="checkbox"><span><span class="tit">Perso il nesso causale <span class="la">quandoquidem</span></span><span class="ref">v. 1087</span></span></label>
+<div class="body">
+  <p>Lucrezio dà la ragione della tesi: i corpi del mondo sono molteplici <em>perché</em>, come ogni specie vivente, hanno un termine di vita e un corpo che è nato. Nella traduzione al posto del «poiché» ci sono i due punti («saranno: c'è ad attenderli…»), e il lettore non vede più che si tratta della premessa dell'argomento.</p>
+</div></li>
+
+</ul>
+
+<!-- ============================================================ -->
+<h2 class="importante">2 · Importante <span class="count" data-group="i"></span></h2>
+<ul class="check" data-group="i">
+
+<li id="i1"><label class="head"><input type="checkbox"><span><span class="tit">Omesso <span class="la">geminam</span></span><span class="ref">v. 1081</span></span></label>
+<div class="body">
+  <p><span class="la">sic hominum geminam prolem</span>: «la stirpe degli umani» lascia cadere l'aggettivo. Di solito lo si intende come «duplice», cioè i due sessi. Il dettaglio non è decorativo: rafforza l'idea che ogni cosa abbia dei simili. Va tradotto, oppure discusso nella nota [1] (punto U2).</p>
+  <div class="prop">«e così per la doppia prole umana» <span class="nota">(accenti 3-6-8-10)</span></div>
+</div></li>
+
+<li id="i2"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">nativo corpore</span> reso con «corpo mortale»</span><span class="ref">v. 1088</span></span></label>
+<div class="body">
+  <p>In Lucrezio <span class="la">nativus</span> è un termine tecnico: «nato, che ha avuto origine», contrapposto a ciò che è eterno (gli atomi, il vuoto). La mortalità è già detta nel verso precedente (<span class="la">vitae depactus terminus</span>); «mortale» quindi la ripete e fa sparire il secondo argomento, cioè la nascita.</p>
+  <div class="prop">«di corpo nato» (vedi la riscrittura in fondo)</div>
+</div></li>
+
+<li id="i3"><label class="head"><input type="checkbox"><span><span class="tit">Non si sente la correlazione <span class="la">tam … tam … quam</span></span><span class="ref">vv. 1087-1089</span></span></label>
+<div class="body">
+  <p>Il paragone vale per entrambi i membri: il termine di vita <em>e</em> il corpo nato accomunano i corpi celesti alle specie terrestri. Nella traduzione «come» arriva solo dopo il secondo membro e sembra riferirsi soltanto a «sono fatti di corpo mortale».</p>
+</div></li>
+
+<li id="i4"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">genus omne … generatim</span> appiattito</span><span class="ref">v. 1089</span></span></label>
+<div class="body">
+  <p><span class="la">quam genus omne quod his generatimst rebus abundans</span>: il soggetto è <span class="la">genus omne</span> («ogni specie»), non «tutte le cose». <span class="la">generatim</span> vuol dire «specie per specie»: ogni specie è abbondante, cioè ha molti esemplari. È proprio il punto dell'argomento, che riprende i vv. 1077-1083. «Abbondano divise in varie specie» sposta il senso sulla classificazione.</p>
+  <div class="prop">«ogni stirpe che abbonda qui per generi» <span class="nota">(sdrucciolo, accenti 3-6-8-10)</span></div>
+</div></li>
+
+<li id="i5"><label class="head"><input type="checkbox"><span><span class="tit">Verso ipometro</span><span class="ref">v. 1085</span></span></label>
+<div class="body">
+  <p>«e la luna e tutte le altre cose»: con le sinalefe regolari (<i>luna‿e</i>, <i>le‿altre</i>) sono 10 sillabe con l'ultimo accento in 9ª, cioè un decasillabo. Diventa endecasillabo solo con una dialefe forzata (<i>luna | e</i>). In più <span class="la">cetera quae sunt</span> è reso in modo approssimativo.</p>
+  <div class="prop">«e la luna e quant'altro esiste, sono» <span class="nota">(accenti 3-6-8-10; rende alla lettera <span class="la">cetera quae sunt</span>)</span></div>
+</div></li>
+
+</ul>
+
+<!-- ============================================================ -->
+<h2 class="minore">3 · Minore / di rifinitura <span class="count" data-group="m"></span></h2>
+<ul class="check" data-group="m">
+
+<li id="m1"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">mutas squamigerum pecudes</span>: perse l'immagine del gregge e la parola «squamigero»; manca <span class="la">denique</span></span><span class="ref">v. 1082</span></span></label>
+<div class="body">
+  <p>«I banchi di pesci silenziosi» va bene, ma sostituisce l'immagine pastorale (<span class="la">pecudes</span>, i pesci come gregge del mare) con una naturalistica e lascia cadere il composto epico. Inoltre <span class="la">sic … sic … sic denique</span> (un elenco che si chiude con «infine») diventa «per… per…» senza connettivo, e alla fine del v. 1081 manca una virgola.</p>
+  <div class="prop">«e infine per il gregge muto e squamigero» <span class="nota">(sdrucciolo, accenti 2-6-8-10)</span></div>
+</div></li>
+
+<li id="m2"><label class="head"><input type="checkbox"><span><span class="tit">Metro incerto: «che includa molte altre del suo genere»</span><span class="ref">v. 1080</span></span></label>
+<div class="body">
+  <p>Se «suo» è monosillabo, il verso ha l'ultimo accento in 9ª ed è un decasillabo sdrucciolo. Diventa endecasillabo solo con la dieresi <i>sü-o</i>. È ammissibile, ma la si può evitare, anche rendendo meglio <span class="la">eodem</span> («lo stesso genere»):</p>
+  <div class="prop">«che ne comprenda molte d'ugual genere» <span class="nota">(sdrucciolo, accenti 4-6-10)</span></div>
+</div></li>
+
+<li id="m3"><label class="head"><input type="checkbox"><span><span class="tit">Accentazione debole</span><span class="ref">v. 1077</span></span></label>
+<div class="body">
+  <p>«nell'universo che sia generata» ha gli accenti in 4ª, (7ª) e 10ª. È accettabile, ma è un po' piatto. Va bene così, se non vuoi toccarlo.</p>
+</div></li>
+
+<li id="m4"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">inice mentem</span> e <span class="la">corpora cuncta volantum</span></span><span class="ref">vv. 1080, 1083</span></span></label>
+<div class="body">
+  <p>Sono scelte legittime, ma neutralizzano due immagini: «considera» invece di «getta / volgi la mente» (Lucrezio insiste su questo gesto, cfr. <span class="la">animi iactus</span> al v. 1047), e «qualsiasi genere di uccelli» invece di «tutti i corpi dei volatili». Valuta tu se conservarle.</p>
+</div></li>
+
+<li id="m5"><label class="head"><input type="checkbox"><span><span class="tit">Modo verbale dopo «occorre ammettere che»</span><span class="ref">v. 1084</span></span></label>
+<div class="body">
+  <p>«che nemmeno la terra… sono uniche»: l'indicativo regge, ma la doppia negazione («nemmeno… sono uniche, e anzi…») complica la sintassi. Con la riscrittura proposta il problema non si pone più.</p>
+</div></li>
+
+<li id="m6"><label class="head"><input type="checkbox"><span><span class="tit">Uniformare gli apostrofi</span><span class="ref">tutto il passo</span></span></label>
+<div class="body">
+  <p>Nello stesso testo ci sono apostrofi dritti (<i>c'è</i>, <i>nell'universo</i>) e tipografici (<i>s’accresca</i>, <i>d’una</i>). Scegline uno, come negli altri passi.</p>
+</div></li>
+
+<li id="m7"><label class="head"><input type="checkbox"><span><span class="tit">Commento assente</span><span class="ref">file</span></span></label>
+<div class="body">
+  <p>Gli altri passi hanno un commento in prosa dopo il frontmatter. Si potrebbe toccare: l'argomento per analogia con le specie viventi, il cielo come mondo, il rimando a I 77 (<span class="la">alte terminus haerens</span>), che <span class="la">depactus terminus alte</span> riprende quasi alla lettera.</p>
+</div></li>
+
+</ul>
+
+<!-- ============================================================ -->
+<h2>Proposta di riscrittura dei vv. 1084-1089</h2>
+<p class="nota">Risolve insieme U3, U4, U5, I2, I3, I4 e I5. Sono 8 versi invece dei 9 attuali.</p>
+<table>
+  <tr><th>Latino (Bailey)</th><th>Proposta</th><th>Metro</th></tr>
+  <tr><td class="la">Quapropter caelum simili ratione fatendumst</td><td>Similmente pertanto occorre ammettere</td><td class="nota">sdr., 3-6-8-10 (invariato)</td></tr>
+  <tr><td class="la">{1085} terramque et solem lunam mare, cetera quae sunt,</td><td>che anche il cielo, la terra, il sole, il mare<br>e la luna e quant'altro esiste, sono</td><td class="nota">3-6-8-10<br>3-6-8-10</td></tr>
+  <tr><td class="la">non esse unica, sed numero magis innumerali;</td><td>non uniche, ma innumeri di numero;</td><td class="nota">sdr., 2-6-10</td></tr>
+  <tr><td class="la">quandoquidem vitae depactus terminus alte</td><td>poiché anche a loro un termine di vita<br>sta fisso nel profondo, e sono fatti</td><td class="nota">2-4-6-10<br>2-6-8-10</td></tr>
+  <tr><td class="la">tam manet haec et tam nativo corpore constant,</td><td>di corpo nato, esattamente come</td><td class="nota">2-4-8-10</td></tr>
+  <tr><td class="la">quam genus omne quod his generatimst rebus abundans.</td><td>ogni stirpe che abbonda qui per generi.</td><td class="nota">sdr., 3-6-8-10</td></tr>
+</table>
+<p class="nota">Il marcatore <code>{1085}</code> andrebbe sul verso «che anche il cielo, la terra…». Il doppio «anche» (vv. 1084 e 1087) è voluto: rende <span class="la">simili ratione</span> e <span class="la">tam … quam</span>. Se ti pesa, il primo si può togliere solo ritoccando il metro. «Termine» rende <span class="la">terminus</span> nel senso di cippo di confine, come nell'originale.</p>
+
+</main>
+<script>
+  const KEY = 'rev-02_1077-1089';
+  const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const items = document.querySelectorAll('ul.check li');
+  function counts() {
+    document.querySelectorAll('h2 .count').forEach(c => {
+      const lis = document.querySelectorAll(`ul[data-group="${c.dataset.group}"] li`);
+      const done = [...lis].filter(l => l.classList.contains('done')).length;
+      c.textContent = `${done}/${lis.length}`;
+    });
+  }
+  items.forEach(li => {
+    li.querySelector('.tit').insertAdjacentHTML('afterbegin', `<span class="ref" style="margin:0 .4rem 0 0">${li.id.toUpperCase()}</span>`);
+    const cb = li.querySelector('input');
+    cb.checked = !!state[li.id];
+    li.classList.toggle('done', cb.checked);
+    cb.addEventListener('change', () => {
+      state[li.id] = cb.checked;
+      li.classList.toggle('done', cb.checked);
+      localStorage.setItem(KEY, JSON.stringify(state));
+      counts();
+    });
+  });
+  document.getElementById('reset').onclick = () => {
+    localStorage.removeItem(KEY);
+    items.forEach(li => { li.querySelector('input').checked = false; li.classList.remove('done'); });
+    counts();
+  };
+  counts();
+</script>
+</body>
+</html>
