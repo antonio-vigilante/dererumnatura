@@ -1,21 +1,24 @@
 ---
 import FiligranaLettere from './FiligranaLettere.astro';
 import FiligranaAtomi from './FiligranaAtomi.astro';
+import FiligranaClinamen from './FiligranaClinamen.astro';
 
 const base = import.meta.env.BASE_URL;
 
 /**
- * Due filigrane possibili per l'intestazione (vedi i rispettivi componenti).
- * Sono entrambe nella pagina; quella visibile dipende da data-filigrana
- * su <html>. In prova: ?filigrana=atomi o ?filigrana=lettere nell'indirizzo
+ * Tre filigrane possibili per l'intestazione (vedi i rispettivi componenti).
+ * Sono tutte nella pagina; quella visibile dipende da data-filigrana
+ * su <html>. In prova: ?filigrana=clinamen, ?filigrana=atomi o
+ * ?filigrana=lettere nell'indirizzo
  * cambia la scelta, che resta salvata nel browser (localStorage).
  */
-const filigranaPredefinita = 'atomi';
+const filigranaPredefinita = 'clinamen';
 ---
 
 <header class="sito no-stampa">
   <FiligranaLettere />
   <FiligranaAtomi />
+  <FiligranaClinamen />
   <div class="contenitore barra">
     <a class="marca" href={base}>
       <span class="marca-titolo">De Rerum Natura</span>
@@ -41,7 +44,7 @@ const filigranaPredefinita = 'atomi';
     let scelta = filigranaPredefinita;
     try {
       const daUrl = new URLSearchParams(location.search).get('filigrana');
-      if (daUrl === 'atomi' || daUrl === 'lettere') localStorage.setItem('drn-filigrana', daUrl);
+      if (daUrl === 'clinamen' || daUrl === 'atomi' || daUrl === 'lettere') localStorage.setItem('drn-filigrana', daUrl);
       scelta = localStorage.getItem('drn-filigrana') || scelta;
     } catch (e) {}
     html.setAttribute('data-filigrana', scelta);
@@ -82,7 +85,8 @@ const filigranaPredefinita = 'atomi';
   }
   /* Le filigrane vivono nei loro componenti: qui solo la scelta. */
   :global(html:not([data-filigrana='lettere'])) :global(.filigrana-lettere),
-  :global(html:not([data-filigrana='atomi'])) :global(.filigrana-atomi) {
+  :global(html:not([data-filigrana='atomi'])) :global(.filigrana-atomi),
+  :global(html:not([data-filigrana='clinamen'])) :global(.filigrana-clinamen) {
     display: none;
   }
 
@@ -145,6 +149,8 @@ const filigranaPredefinita = 'atomi';
   }
 
   @media (max-width: 800px) {
+    /* Su schermo stretto solo il fondo blu, senza filigrana. */
+    header.sito :global(.filigrana) { display: none; }
     .hamburger { display: flex; margin-left: auto; }
     .segnaposto { display: none; }
   }

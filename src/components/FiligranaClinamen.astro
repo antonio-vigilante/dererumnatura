@@ -1,0 +1,139 @@
+---
+/**
+ * Filigrana del clinamen (II, 216-293), a pioggia di lettere.
+ * Lucrezio paragona gli atomi alle lettere dell'alfabeto (elementa: I,
+ * 196-198; 823-829; II, 688-699): qui cadono lettere invece che corpi, in
+ * colonne parallele come gocce di pioggia (imbris uti guttae, II, 222), tutte
+ * alla stessa velocità, perché nel vuoto pesi diversi non contano
+ * (aeque ponderibus non aequis, II, 238-239).
+ * Una colonna, letta dall'alto, dice CLINAMEN; la sua ultima lettera, sola,
+ * devia appena (nec plus quam minimum, II, 244) ed entra nella colonna
+ * vicina, fra le sue lettere: il primo incontro da cui nascono le cose.
+ *
+ * Ogni lettera scorre su un percorso (offset-path) con lo stesso moto e un
+ * ritardo diverso. Tutti i percorsi hanno la stessa lunghezza, quindi la
+ * stessa velocità. Con prefers-reduced-motion le lettere restano ferme.
+ */
+import { generatore } from '../lib/caso';
+
+const { tra, scegli } = generatore(244);
+
+const alfabeto = 'ABCDEFGHILMNOPQRSTVX'.split('');
+const durata = 9;      // secondi per percorrere tutto il percorso: uguale per tutti
+const passo = 0.62;    // secondi fra una lettera e la successiva della stessa colonna
+
+// Il percorso della lettera che devia (in px): cade, piega di 16px verso la
+// colonna vicina, poi riprende a cadere dritta. Se ne misura la lunghezza,
+// e tutte le cadute dritte si fanno lunghe uguali.
+const SCARTO = 16;
+const curva = [[0, 8], [0, 26], [SCARTO, 30], [SCARTO, 48]];
+function lunghezzaCurva(): number {
+  let l = 0, px = curva[0][0], py = curva[0][1];
+  for (let i = 1; i <= 200; i++) {
+    const t = i / 200, u = 1 - t;
+    const x = u*u*u*curva[0][0] + 3*u*u*t*curva[1][0] + 3*u*t*t*curva[2][0] + t*t*t*curva[3][0];
+    const y = u*u*u*curva[0][1] + 3*u*u*t*curva[1][1] + 3*u*t*t*curva[2][1] + t*t*t*curva[3][1];
+    l += Math.hypot(x - px, y - py); px = x; py = y;
+  }
+  return l;
+}
+const INIZIO = -100;
+const FINE = 82;                                  // dove finisce la caduta che devia
+const extra = lunghezzaCurva() - (curva[3][1] - curva[0][1]);
+const L = FINE - INIZIO + extra;                  // lunghezza comune
+const DEVIA = `M0 ${INIZIO} L0 ${curva[0][1]} C${curva.slice(1).map((p) => p.join(' ')).join(' ')} L${SCARTO} ${FINE}`;
+const dritto = (x: number) => `M${x} ${INIZIO} L${x} ${(INIZIO + L).toFixed(2)}`;
+
+type Lettera = { c: string; percorso: string; ritardo: number; fermo: number; o: number };
+type Colonna = { stile: string; classe: string; lettere: Lettera[] };
+
+function colonna(testo: string[], fase: number, percorso: string): Lettera[] {
+  const n = testo.length;
+  // k = 0 è la coda, in alto; k = n - 1 la testa, la più avanti e la più chiara.
+  return testo.map((c, k) => {
+    const avanti = fase + k * passo;
+    return {
+      c,
+      percorso,
+      ritardo: -avanti,
+      fermo: ((avanti % durata) / durata) * 100,
+      o: 0.15 + 0.85 * ((k + 1) / n) ** 1.6,
+    };
+  });
+}
+
+const colonne: Colonna[] = [];
+for (let x = 2.5; x < 99; x += 5.5) {
+  if (x > 42 && x < 53) continue;
+  const n = Math.round(tra(4, 8));
+  const testo = Array.from({ length: n }, () => scegli(alfabeto));
+  colonne.push({ stile: `left:${x.toFixed(2)}%`, classe: 'caduta', lettere: colonna(testo, tra(0, durata), dritto(0)) });
+}
+
+// La parola: tutte le lettere cadono dritte, tranne l'ultima.
+const faseParola = 2.4;
+const parola = colonna('CLINAMEN'.split(''), faseParola, dritto(0));
+parola[parola.length - 1].percorso = DEVIA;
+
+// La colonna vicina, SCARTO px a destra. Dopo la curva la lettera che devia
+// resta indietro di `extra` px rispetto a una dritta con lo stesso avanzamento:
+// la fase si sceglie perché cada a metà fra due lettere della vicina.
+const v = L / durata;                             // px al secondo
+const avantiDevia = faseParola + (parola.length - 1) * passo;
+const k0 = 3;
+// (+ durata: stesso istante del ciclo, ma con un ritardo sempre negativo.)
+const faseVicina = avantiDevia + (passo * v / 2 - extra) / v - k0 * passo + durata;
+const testoVicina = Array.from({ length: 7 }, () => scegli(alfabeto));
+const vicina = colonna(testoVicina, faseVicina, dritto(SCARTO));
+
+colonne.push({ stile: '', classe: 'caduta coppia parola', lettere: parola });
+colonne.push({ stile: '', classe: 'caduta coppia vicina', lettere: vicina });
+---
+
+<div class="filigrana filigrana-clinamen" aria-hidden="true"
+  style={`--durata:${durata}s`}>
+  {colonne.map((col) => (
+    <div class={col.classe} style={col.stile || undefined}>
+      {col.lettere.map((l) => (
+        <span style={`offset-path:path('${l.percorso}');animation-delay:${l.ritardo.toFixed(2)}s;--fermo:${l.fermo.toFixed(2)}%;opacity:${l.o.toFixed(3)}`}>{l.c}</span>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .filigrana-clinamen {
+    color: var(--cielo-testo);
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    line-height: 1;
+  }
+  .caduta {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    opacity: 0.3;
+  }
+  /* La coppia: la parola e la vicina condividono l'origine, così la lettera
+     che devia arriva esattamente nella colonna accanto (SCARTO px). */
+  .coppia { left: 47%; }
+  .parola { opacity: 0.55; }
+  .vicina { opacity: 0.32; }
+
+  .caduta span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    offset-rotate: 0deg;
+    offset-distance: var(--fermo);
+    animation: cadere var(--durata) linear infinite;
+  }
+  @keyframes cadere {
+    from { offset-distance: 0%; }
+    to   { offset-distance: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caduta span { animation: none; }
+  }
+</style>
