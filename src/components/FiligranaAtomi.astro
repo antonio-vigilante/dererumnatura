@@ -1,0 +1,131 @@
+---
+/**
+ * Filigrana di atomi secondo il modello epicureo, a tratto sottile come
+ * un'incisione. Le forme seguono il catalogo lucreziano del libro II:
+ *  - lisci e tondi (levia atque rutunda, II, 402-407; 451-455): i liquidi,
+ *    le sensazioni gradevoli;
+ *  - uncinati e intrecciati (hamata, perplexa, II, 394-397; 444-450): i
+ *    corpi duri, i sapori aspri; alcune coppie già agganciate;
+ *  - appuntiti, angolosi, ramosi (II, 426-430; 463-468): ciò che punge i sensi;
+ *  - minuti e rapidi, il fuoco (II, 381-387): un pulviscolo di punti.
+ * Alcuni atomi lasciano una scia di caduta verticale (II, 217-224); una sola
+ * scia devia di poco: il clinamen (II, 216-293).
+ * Generatore pseudo-casuale a seme fisso: disposizione identica ovunque.
+ */
+import { generatore } from '../lib/caso';
+
+const { tra, scegli } = generatore(216);
+
+// Spinoso: stella irregolare a nove punte, calcolata una volta sola.
+const punte = Array.from({ length: 18 }, (_, i) => {
+  const ang = (i / 18) * Math.PI * 2;
+  const r = i % 2 === 0 ? 8.5 + (i % 4) * 0.6 : 4;
+  return `${(Math.cos(ang) * r).toFixed(2)},${(Math.sin(ang) * r).toFixed(2)}`;
+}).join(' ');
+
+const forme = ['tondo', 'tondo', 'ovale', 'uncinato', 'uncinato', 'spinoso', 'angoloso', 'ramoso'] as const;
+
+type Atomo = { forma: string; x: number; y: number; s: number; r: number; o: number };
+const atomi: Atomo[] = [];
+
+// Atomi sparsi.
+for (let i = 0; i < 46; i++) {
+  atomi.push({
+    forma: scegli(forme),
+    x: tra(-1, 100),
+    y: tra(-30, 80),
+    s: tra(1.1, 2.3),
+    r: tra(0, 360),
+    o: tra(0.2, 0.38),
+  });
+}
+// Coppie di uncinati agganciati: un concilium nascente.
+for (let i = 0; i < 5; i++) {
+  atomi.push({ forma: 'coppia', x: tra(2, 96), y: tra(0, 50), s: tra(2, 2.6), r: tra(0, 360), o: tra(0.25, 0.38) });
+}
+// Fuoco: punti minuti.
+for (let i = 0; i < 70; i++) {
+  atomi.push({ forma: 'fuoco', x: tra(-1, 100), y: tra(-10, 95), s: tra(0.18, 0.32), r: 0, o: tra(0.18, 0.4) });
+}
+
+// Cadute: scie verticali; la prima devia (clinamen).
+type Caduta = { x: number; y: number; h: number; o: number; devia: boolean };
+const cadute: Caduta[] = [];
+for (let i = 0; i < 7; i++) {
+  cadute.push({ x: tra(3, 97), y: tra(-40, 10), h: tra(3, 4.2), o: tra(0.22, 0.34), devia: i === 0 });
+}
+// Il clinamen in posizione leggibile, nella fascia libera al centro.
+cadute[0].x = 47;
+cadute[0].y = -10;
+---
+
+<div class="filigrana filigrana-atomi" aria-hidden="true">
+  <svg class="definizioni" width="0" height="0" focusable="false">
+    <defs>
+      <symbol id="atomo-tondo" viewBox="-12 -12 24 24"><circle vector-effect="non-scaling-stroke" r="7" /></symbol>
+      <symbol id="atomo-ovale" viewBox="-12 -12 24 24"><ellipse vector-effect="non-scaling-stroke" rx="9.5" ry="5.5" /></symbol>
+      <symbol id="atomo-uncinato" viewBox="-12 -12 24 24">
+        <circle vector-effect="non-scaling-stroke" r="4.8" />
+        <path vector-effect="non-scaling-stroke" d="M3.4 -3.4 C6.5 -7.5 11 -5 9.6 -1 C8.8 1.2 6.4 1 6.6 -0.8" />
+        <path vector-effect="non-scaling-stroke" d="M-3.4 3.4 C-6.5 7.5 -11 5 -9.6 1 C-8.8 -1.2 -6.4 -1 -6.6 0.8" />
+      </symbol>
+      <symbol id="atomo-spinoso" viewBox="-12 -12 24 24"><polygon vector-effect="non-scaling-stroke" points={punte} /></symbol>
+      <symbol id="atomo-angoloso" viewBox="-12 -12 24 24"><polygon vector-effect="non-scaling-stroke" points="-7.5,-4.5 5.5,-8 8.5,3.5 -1.5,8.5 -8.5,2.5" /></symbol>
+      <symbol id="atomo-ramoso" viewBox="-12 -12 24 24">
+        <circle vector-effect="non-scaling-stroke" r="3" />
+        <path vector-effect="non-scaling-stroke" d="M0 -3 L0 -10.5 M0 -7 L4 -10 M2.6 1.5 L9.5 5.5 M6.2 3.6 L6.8 8.6 M-2.6 1.5 L-9.5 5.5 M-6.2 3.6 L-10 1" />
+      </symbol>
+      <symbol id="atomo-coppia" viewBox="-20 -12 40 24">
+        <use href="#atomo-uncinato" x="-21" y="-12" width="24" height="24" />
+        <use href="#atomo-uncinato" x="-3" y="-11" width="24" height="24" transform="rotate(180 9 1)" />
+      </symbol>
+      <symbol id="atomo-fuoco" viewBox="-4 -4 8 8"><circle r="3" fill="currentColor" stroke="none" /></symbol>
+      <linearGradient id="scia" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="50">
+        <stop offset="0" stop-color="currentColor" stop-opacity="0" />
+        <stop offset="1" stop-color="currentColor" stop-opacity="1" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  {cadute.map((c) => (
+    <svg class="caduta" viewBox="0 0 20 60" preserveAspectRatio="xMidYMax meet"
+      style={`left:${c.x.toFixed(2)}%;top:${c.y.toFixed(1)}%;height:${c.h.toFixed(2)}rem;opacity:${c.o.toFixed(3)}`}>
+      {c.devia
+        ? <path class="traccia" d="M6 0 L6 36 Q6 44 12 50" />
+        : <path class="traccia" d="M10 0 L10 50" />}
+      <use href="#atomo-tondo" x={c.devia ? 8 : 5} y="45" width="10" height="10" />
+    </svg>
+  ))}
+
+  {atomi.map((a) => (
+    <svg class:list={['atomo', { coppia: a.forma === 'coppia' }]}
+      style={`left:${a.x.toFixed(2)}%;top:${a.y.toFixed(1)}%;width:${(a.forma === 'coppia' ? a.s * 1.66 : a.s).toFixed(2)}rem;height:${a.s.toFixed(2)}rem;transform:rotate(${a.r.toFixed(0)}deg);opacity:${a.o.toFixed(3)}`}>
+      <use href={`#atomo-${a.forma}`} />
+    </svg>
+  ))}
+</div>
+
+<style>
+  .filigrana-atomi { color: var(--cielo-testo); }
+  .definizioni { position: absolute; }
+  .atomo,
+  .caduta {
+    position: absolute;
+    overflow: visible;
+  }
+  .caduta { width: 0.6rem; }
+  /* Tratto sottile e costante, qualunque sia la grandezza dell'atomo:
+     fill e stroke si ereditano nelle copie create da <use>; il tratto non
+     scalabile è un attributo sulle forme dei simboli. */
+  .atomo,
+  .caduta {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+  .traccia {
+    stroke: url(#scia);
+    stroke-dasharray: 2 3;
+    vector-effect: non-scaling-stroke;
+  }
+</style>

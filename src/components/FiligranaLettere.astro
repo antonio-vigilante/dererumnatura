@@ -1,0 +1,62 @@
+---
+/**
+ * Filigrana di lettere: gli atomi come elementa, che combinandosi in modo
+ * diverso danno cose diverse, come le stesse lettere danno parole diverse
+ * (I, 196-198; 823-829; 907-914; II, 688-699). Capitali latine sparse,
+ * di grandezza, inclinazione e trasparenza variabili; tra queste, appena
+ * riconoscibili, IGNIS e LIGNA, l'esempio di I, 912-914.
+ */
+import { generatore } from '../lib/caso';
+
+const { tra, scegli } = generatore(1117);
+const alfabeto = [...'ABCDEFGHIKLMNOPQRSTVX'];
+
+// dx: scarto orizzontale in rem rispetto a x (usato per comporre le parole).
+type Lettera = { c: string; x: number; dx?: number; y: number; s: number; r: number; o: number };
+const lettere: Lettera[] = [];
+
+// Pulviscolo: lettere sparse su tutta la larghezza.
+for (let i = 0; i < 90; i++) {
+  lettere.push({
+    c: scegli(alfabeto),
+    x: tra(-1, 100),
+    y: tra(-35, 85),
+    s: tra(0.7, 2.6),
+    r: tra(-40, 40),
+    o: tra(0.05, 0.13),
+  });
+}
+
+// Due parole che si compongono dagli stessi elementi.
+function parola(testo: string, x0: number, y0: number) {
+  [...testo].forEach((c, i) => {
+    lettere.push({
+      c,
+      x: x0,
+      dx: i * 1.05 + tra(-0.12, 0.12),
+      y: y0 + tra(-6, 6),
+      s: 1.25,
+      r: tra(-8, 8),
+      o: 0.2,
+    });
+  });
+}
+parola('IGNIS', 42, 6);
+parola('LIGNA', 49, 50);
+---
+
+<div class="filigrana filigrana-lettere" aria-hidden="true">
+  {lettere.map((l) => (
+    <span style={`left:calc(${l.x.toFixed(2)}% + ${(l.dx ?? 0).toFixed(2)}rem);top:${l.y.toFixed(1)}%;font-size:${l.s.toFixed(2)}rem;transform:rotate(${l.r.toFixed(0)}deg);opacity:${l.o.toFixed(3)}`}>{l.c}</span>
+  ))}
+</div>
+
+<style>
+  .filigrana span {
+    position: absolute;
+    font-family: var(--f-epigrafe);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--cielo-testo);
+  }
+</style>

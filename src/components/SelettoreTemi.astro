@@ -1,36 +1,67 @@
 ---
 /**
- * Selettore del tema di lettura (papiro/sepia/notte). Vive nella
- * sidebar, sotto il menu: la logica di attivazione è nello script
- * condiviso in BaseLayout.astro, che interroga .temi button[data-tema]
- * ovunque si trovi nel documento.
+ * Preferenze di lettura, nella sidebar sotto il menu:
+ *  - tema (papiro/sepia/notte) → data-theme su <html>, salvato in 'drn-tema';
+ *  - carattere del testo (sans/serif) → data-font su <html>, salvato in 'drn-font'.
+ * La logica di attivazione è nello script condiviso in BaseLayout.astro,
+ * che interroga .temi button[data-tema] e .caratteri button[data-font]
+ * ovunque si trovino nel documento.
  */
 ---
 
-<div class="temi" role="group" aria-label="Tema di lettura">
-  <button data-tema="papiro" title="Papiro" aria-label="Tema papiro">☼</button>
-  <button data-tema="sepia" title="Sepia" aria-label="Tema sepia">◑</button>
-  <button data-tema="notte" title="Notte" aria-label="Tema notte">☾</button>
+<div class="preferenze">
+  <div class="gruppo temi" role="group" aria-label="Tema di lettura">
+    <span class="etichetta">Carta</span>
+    <button data-tema="papiro" aria-label="Tema chiaro">chiara</button>
+    <button data-tema="sepia" aria-label="Tema seppia">seppia</button>
+    <button data-tema="notte" aria-label="Tema notte">notte</button>
+  </div>
+  <div class="gruppo caratteri" role="group" aria-label="Carattere del testo">
+    <span class="etichetta">Carattere</span>
+    <button data-font="sans" aria-label="Carattere senza grazie">senza grazie</button>
+    <button data-font="serif" aria-label="Carattere con grazie">con grazie</button>
+  </div>
 </div>
 
 <style>
-  .temi { display: flex; gap: 0.4rem; }
-  .temi button {
-    background: transparent;
-    border: 1.5px solid var(--linea);
-    color: var(--inchiostro-tenue);
-    width: 2rem;
-    height: 2rem;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 0.95rem;
-    line-height: 1;
-    transition: all 0.2s ease;
+  .preferenze {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-family: var(--f-titoli);
+    font-size: 1rem;
+    line-height: 1.3;
   }
-  .temi button:hover { border-color: var(--oro); color: var(--inchiostro); }
-  .temi button[aria-pressed='true'] {
-    background: var(--oro);
-    color: var(--carta);
-    border-color: var(--oro);
+  .gruppo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.55rem;
+  }
+  .etichetta {
+    font-family: var(--f-maiuscoletto);
+    color: var(--inchiostro-tenue);
+    width: 100%;
+    font-size: 1.05rem;
+  }
+  .gruppo button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-style: italic;
+    color: var(--inchiostro-tenue);
+    cursor: pointer;
+  }
+  .gruppo button + button::before {
+    content: '·';
+    font-style: normal;
+    margin-right: 0.55rem;
+    color: var(--linea);
+  }
+  .gruppo button:hover { color: var(--inchiostro); }
+  .gruppo button[aria-pressed='true'] {
+    color: var(--rubrica);
+    font-style: normal;
   }
 </style>

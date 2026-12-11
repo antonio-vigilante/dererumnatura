@@ -10,7 +10,7 @@
  * Italiano — mostraNumeri = false → numero solo sui versi che hanno il marcatore
  *   inline {…} (es. "{5}è concepita e, sorta alla vita, vede la luce del sole:").
  *   Il marcatore viene estratto e non compare nel testo visualizzato.
- *   I numeri italiani escono in rosso rubrica per distinguerli dai latini automatici.
+ *   I numeri italiani escono nel colore d'accento (--rubrica) per distinguerli dai latini automatici.
  *
  * Il marcatore {…} può contenere qualunque testo, non solo un numero, per
  * annotazioni come "15 (14)" nei casi di inversione dell'ordine dei versi.
@@ -158,10 +158,11 @@ function conLink(testo: string): string {
      IT/LT riscrive l'hash con il nome del tab, e l'URL smette di puntare
      al verso. La classe "evidenziato" (aggiunta via JS) copre quel caso. */
   .verso:target,
-  .verso.evidenziato { background: var(--evidenzia); border-radius: 4px; }
+  .verso.evidenziato { background: var(--evidenzia); }
   .numero {
     text-align: right;
-    font-size: 0.78rem;
+    font-family: var(--f-titoli);
+    font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
     color: var(--inchiostro-tenue);
     user-select: none;
@@ -169,7 +170,7 @@ function conLink(testo: string): string {
     white-space: nowrap;
   }
   /* I numeri di riferimento latino nella colonna italiana:
-     stesso layout, colore rubrica per distinguerli. */
+     stesso layout, colore d'accento per distinguerli. */
   .ref-latino .numero {
     color: var(--rubrica);
     font-style: italic;
@@ -193,7 +194,7 @@ function conLink(testo: string): string {
     list-style: none;
     margin: 1.5rem 0 0;
     padding: 0.6rem 0 0;
-    border-top: 2px solid var(--linea);
+    border-top: 1px solid var(--linea);
     font-size: 0.85rem;
     color: var(--inchiostro-tenue);
   }

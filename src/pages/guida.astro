@@ -365,8 +365,8 @@ italiano:        # 4 endecasillabi: nessun problema
         <p>
           Per aiutare il lettore a orientarsi tra le due versioni, puoi inserire in
           qualsiasi verso italiano il <strong>marcatore <code>{`{N}`}</code></strong>:
-          il numero N verrà mostrato nel margine sinistro di quel verso (in rosso
-          rubrica, per distinguerlo dalla numerazione automatica latina), e il
+          il numero N verrà mostrato nel margine sinistro di quel verso (nel colore
+          d'accento, per distinguerlo dalla numerazione automatica latina), e il
           marcatore non apparirà nel testo visualizzato.
         </p>
         <pre><code>{`italiano:
@@ -530,7 +530,7 @@ Nota l'anafora di *te… te… tibi…*...
         <h3>Elementi utili</h3>
         <dl class="elementi-md">
           <dt><code>## Titolo</code></dt>
-          <dd>Sezione principale della guida (h2), in rosso rubrica.</dd>
+          <dd>Sezione principale della guida (h2), nel colore d'accento.</dd>
 
           <dt><code>### Sottotitolo</code></dt>
           <dd>Sottosezione (h3), in colore normale.</dd>
@@ -673,22 +673,25 @@ italiano:
             <tr><td><code>--carta-alt</code></td><td>Fondo delle schede e delle card (leggermente più scuro)</td></tr>
             <tr><td><code>--inchiostro</code></td><td>Colore principale del testo</td></tr>
             <tr><td><code>--inchiostro-tenue</code></td><td>Testo secondario, didascalie, numeri di verso</td></tr>
-            <tr><td><code>--rubrica</code></td><td>Rosso delle rubriche: titoli h2, tab attivi, link</td></tr>
+            <tr><td><code>--rubrica</code></td><td>Colore d'accento (blu lapislazzuli): titoli h2, tab attivi, link. Il nome indica il ruolo tipografico, non il colore</td></tr>
             <tr><td><code>--oro</code></td><td>Filetti, ornamenti, bordi hover, tab attivo</td></tr>
             <tr><td><code>--linea</code></td><td>Colore dei bordi e dei separatori</td></tr>
+            <tr><td><code>--cielo</code></td><td>Fondo dell'intestazione (blu oltremare)</td></tr>
+            <tr><td><code>--cielo-testo</code></td><td>Testo dell'intestazione</td></tr>
+            <tr><td><code>--stella</code></td><td>Filetto d'oro sotto l'intestazione</td></tr>
             <tr><td><code>--evidenzia</code></td><td>Sfondo semi-trasparente per hover e target</td></tr>
           </tbody>
         </table>
 
-        <h3>Esempio: cambiare il rosso rubrica nel tema papiro</h3>
+        <h3>Esempio: cambiare il colore d'accento nel tema papiro</h3>
         <p>
           Apri <code>src/styles/global.css</code> e trova il blocco
           <code>:root[data-theme='papiro']</code>:
         </p>
         <pre><code>{`:root,
 :root[data-theme='papiro'] {
-  --rubrica: #8a2b1f;    ← cambia questo valore
-  --rubrica-scura: #6f2118;
+  --rubrica: #1f4494;    ← cambia questo valore
+  --rubrica-scura: #16336f;
   /* … */
 }`}</code></pre>
         <p>
@@ -702,7 +705,7 @@ italiano:
           (<code>:root[data-theme='bosco']</code>) e aggiungi un bottone
           corrispondente in <code>Header.astro</code>:
         </p>
-        <pre><code>{`<button data-tema="bosco" title="Bosco" aria-label="Tema bosco">✦</button>`}</code></pre>
+        <pre><code>{`<button data-tema="bosco" aria-label="Tema bosco">bosco</button>`}</code></pre>
       </section>
 
 
@@ -710,12 +713,19 @@ italiano:
       <section id="font">
         <h2>Cambiare i font</h2>
         <p>
-          Il template usa due font da Google Fonts, importati in cima a
-          <code>global.css</code>:
+          Il template usa sette famiglie da Google Fonts, importate in cima a
+          <code>global.css</code> e richiamate tramite variabili CSS
+          (<code>--f-testo</code>, <code>--f-intestazioni</code>, <code>--f-titoli</code>,
+          <code>--f-maiuscoletto</code>, <code>--f-menu</code>, <code>--f-epigrafe</code>):
         </p>
         <ul>
-          <li><strong>Playfair Display</strong> — titoli (serif, di contrasto).</li>
-          <li><strong>Work Sans</strong> — corpo del testo, versi, controlli (sans).</li>
+          <li><strong>Work Sans</strong> — corpo del testo e versi (sans, predefinito).</li>
+          <li><strong>Cormorant Garamond</strong> — titoli delle pagine e delle sezioni (h1–h4).</li>
+          <li><strong>Alegreya</strong> — didascalie, motto, voci secondarie.</li>
+          <li><strong>EB Garamond</strong> — testo e versi quando il lettore sceglie il carattere con grazie.</li>
+          <li><strong>Alegreya SC</strong> — etichette in maiuscoletto vero.</li>
+          <li><strong>Alegreya Sans SC</strong> — menu della barra laterale (maiuscoletto senza grazie).</li>
+          <li><strong>Cinzel</strong> — marchio, titolo del frontespizio, capilettera.</li>
         </ul>
         <p>
           Per sostituirli, modifica la riga <code>@import</code> con il font
@@ -896,7 +906,7 @@ body {
     scroll-margin-top: 5.5rem;
   }
   section h2 {
-    border-bottom: 2px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
     padding-bottom: 0.4rem;
     margin-bottom: 1.2rem;
   }
@@ -905,8 +915,7 @@ body {
   /* ---- Blocchi di codice ---- */
   pre {
     background: var(--carta-alt);
-    border: 1.5px solid var(--linea);
-    border-radius: 6px;
+    border: 1px solid var(--linea);
     padding: 1rem 1.2rem;
     overflow-x: auto;
     font-size: 0.875rem;
@@ -918,8 +927,6 @@ body {
     font-size: 0.88em;
     background: var(--carta-alt);
     padding: 0.1em 0.35em;
-    border-radius: 3px;
-    border: 1px solid var(--linea);
   }
   pre code {
     background: transparent;
@@ -931,9 +938,8 @@ body {
   /* ---- Nota in evidenza ---- */
   .nota {
     background: var(--evidenzia);
-    border-left: 4px solid var(--oro);
+    border-left: 2px solid var(--rubrica);
     padding: 0.7rem 1rem;
-    border-radius: 0 4px 4px 0;
     font-size: 0.95rem;
     margin: 1.2rem 0;
   }
@@ -953,12 +959,10 @@ body {
     vertical-align: top;
   }
   .tabella-campi th {
-    text-transform: uppercase;
-    font-size: 0.8em;
-    letter-spacing: 0.04em;
+    font-family: var(--f-maiuscoletto);
+    font-weight: 500;
+    letter-spacing: 0.03em;
     color: var(--inchiostro-tenue);
-    font-weight: 600;
-    background: var(--carta-alt);
   }
   .tabella-campi tr:last-child td { border-bottom: none; }
   .si { color: var(--rubrica); font-weight: 600; text-align: center; }
@@ -978,7 +982,7 @@ body {
   .elementi-md dd, .faq dd {
     margin: 0.3rem 0 0 0;
     padding-left: 1rem;
-    border-left: 2px solid var(--linea);
+    border-left: 1px solid var(--linea);
   }
 
   .coda { font-size: 0.95rem; font-style: italic; text-align: center; }

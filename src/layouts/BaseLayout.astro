@@ -11,7 +11,7 @@ const { titolo, descrizione = 'Edizione umanistica del De Rerum Natura di Lucrez
 ---
 
 <!doctype html>
-<html lang="it" data-theme="papiro">
+<html lang="it" data-theme="papiro" data-font="sans">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,6 +25,8 @@ const { titolo, descrizione = 'Edizione umanistica del De Rerum Natura di Lucrez
         try {
           const t = localStorage.getItem('drn-tema');
           if (t) document.documentElement.setAttribute('data-theme', t);
+          const f = localStorage.getItem('drn-font');
+          if (f) document.documentElement.setAttribute('data-font', f);
         } catch (e) {}
       })();
     </script>
@@ -37,25 +39,29 @@ const { titolo, descrizione = 'Edizione umanistica del De Rerum Natura di Lucrez
     </main>
     <Footer />
 
-    <!-- Selettore del tema, condiviso da tutte le pagine. -->
+    <!-- Preferenze di lettura (tema e carattere), condivise da tutte le pagine. -->
     <script is:inline>
       (function () {
         const html = document.documentElement;
-        const bottoni = document.querySelectorAll('.temi button[data-tema]');
-        function segna(attivo) {
-          bottoni.forEach((b) =>
-            b.setAttribute('aria-pressed', String(b.dataset.tema === attivo))
-          );
-        }
-        segna(html.getAttribute('data-theme') || 'papiro');
-        bottoni.forEach((b) => {
-          b.addEventListener('click', () => {
-            const t = b.dataset.tema;
-            html.setAttribute('data-theme', t);
-            try { localStorage.setItem('drn-tema', t); } catch (e) {}
-            segna(t);
+        function collega(selettore, chiaveDato, attributo, memoria, predefinito) {
+          const bottoni = document.querySelectorAll(selettore);
+          function segna(attivo) {
+            bottoni.forEach((b) =>
+              b.setAttribute('aria-pressed', String(b.dataset[chiaveDato] === attivo))
+            );
+          }
+          segna(html.getAttribute(attributo) || predefinito);
+          bottoni.forEach((b) => {
+            b.addEventListener('click', () => {
+              const v = b.dataset[chiaveDato];
+              html.setAttribute(attributo, v);
+              try { localStorage.setItem(memoria, v); } catch (e) {}
+              segna(v);
+            });
           });
-        });
+        }
+        collega('.temi button[data-tema]', 'tema', 'data-theme', 'drn-tema', 'papiro');
+        collega('.caratteri button[data-font]', 'font', 'data-font', 'drn-font', 'sans');
       })();
     </script>
   </body>

@@ -68,7 +68,7 @@ const { selettore, livelli = 'h2, h3', titolo = 'Indice' } = Astro.props;
 
 <style>
   .scheda-indice { font-size: 0.9rem; }
-  .scheda-titolo { margin: 0 0 0.6rem; font-size: 0.72rem; }
+  .scheda-titolo { margin: 0 0 0.5rem; font-size: 1.05rem; }
 
   .indice-elenco {
     display: flex;
@@ -83,12 +83,8 @@ const { selettore, livelli = 'h2, h3', titolo = 'Indice' } = Astro.props;
     color: var(--inchiostro-tenue);
     text-decoration: none;
     line-height: 1.3;
-    border-radius: 4px;
-    padding: 0.1rem 0.3rem;
-    margin: 0 -0.3rem;
-    transition: background 0.15s ease, color 0.15s ease;
   }
-  .indice-elenco :global(a:hover) { color: var(--inchiostro); background: var(--evidenzia); }
+  .indice-elenco :global(a:hover) { color: var(--rubrica); }
 
   .indice-elenco :global(.indice-livello-h3) {
     padding-left: 0.9rem;

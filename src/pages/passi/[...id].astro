@@ -227,11 +227,10 @@ const base = import.meta.env.BASE_URL;
 
   .link-libro {
     display: inline-block;
-    margin-bottom: 0.8rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+    font-family: var(--f-maiuscoletto);
+    font-size: 1rem;
+    letter-spacing: 0.03em;
     color: var(--inchiostro-tenue);
     text-decoration: none;
   }
@@ -239,7 +238,7 @@ const base = import.meta.env.BASE_URL;
 
   /* ---- Scheda informazioni sul brano (dentro la sidebar) ---- */
   .scheda-brano { font-size: 0.9rem; }
-  .scheda-titolo { margin: 0 0 0.6rem; font-size: 0.72rem; }
+  .scheda-titolo { margin: 0 0 0.5rem; font-size: 1.05rem; }
   .scheda-titolo-temi { margin-top: 1.2rem; }
   .scheda-campi { margin: 0; }
   .scheda-riga {
@@ -268,52 +267,49 @@ const base = import.meta.env.BASE_URL;
     padding: 0;
     margin: 1rem 0 0;
   }
-  .temi-tag a {
-    font-size: 0.72rem;
-    text-decoration: none;
-    padding: 0.15rem 0.7rem;
-    border: 1.5px solid var(--linea);
-    border-radius: 3px;
+  .temi-tag li + li::before {
+    content: '·';
+    margin-right: 0.5rem;
     color: var(--inchiostro-tenue);
-    text-transform: uppercase;
-    font-weight: 600;
-    letter-spacing: 0.04em;
   }
-  .temi-tag a:hover { border-color: var(--oro); color: var(--rubrica); }
-  .scheda-temi { justify-content: flex-start; margin-top: 0.6rem; }
-  .scheda-temi a { font-size: 0.72rem; padding: 0.1rem 0.55rem; }
+  .temi-tag a {
+    font-family: var(--f-titoli);
+    font-style: italic;
+    text-decoration: none;
+    color: var(--inchiostro);
+  }
+  .temi-tag a:hover { color: var(--rubrica); }
+  .scheda-temi { justify-content: flex-start; margin-top: 0.3rem; gap: 0.1rem 0.5rem; }
 
   /* ---- Barra dei tab ---- */
   .tab-nav {
     display: flex;
-    gap: 0.25rem;
+    gap: 1.6rem;
     justify-content: center;
     flex-wrap: wrap;
-    border-bottom: 2px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
     margin-bottom: 2rem;
   }
+  /* Le sigle IT/LT/TF passano in minuscolo: Alegreya SC le disegna
+     in maiuscoletto, più quiete delle maiuscole piene. */
   .tab-nav button {
     background: transparent;
-    border: 1.5px solid transparent;
-    border-bottom: none;
+    border: none;
+    border-bottom: 1px solid transparent;
     color: var(--inchiostro-tenue);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.5rem 1.1rem;
+    font-family: var(--f-maiuscoletto);
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-transform: lowercase;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.1rem;
+    margin-bottom: -1px;
     cursor: pointer;
-    border-radius: 6px 6px 0 0;
-    position: relative;
-    top: 2px;
-    transition: color 0.2s ease, background 0.2s ease;
   }
   .tab-nav button:hover { color: var(--inchiostro); }
   .tab-nav button[aria-selected='true'] {
     color: var(--rubrica);
-    background: var(--carta-alt);
-    border-color: var(--linea);
-    border-bottom: 2px solid var(--carta-alt);
+    border-bottom-color: var(--rubrica);
   }
 
   /* Il testo a fronte richiede due colonne affiancate: su mobile non ha senso. */
@@ -321,8 +317,6 @@ const base = import.meta.env.BASE_URL;
     .tab-nav button[data-tab='fronte'] { display: none; }
   }
 
-  .pannello { animation: comparsa 0.4s ease; }
-  @keyframes comparsa { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   .credito { font-size: 0.82rem; margin-top: 1.5rem; text-align: right; }
 
@@ -341,12 +335,12 @@ const base = import.meta.env.BASE_URL;
     display: flex;
     align-items: baseline;
     gap: 0.6rem;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    font-weight: 600;
-    letter-spacing: 0.05em;
+    font-family: var(--f-maiuscoletto);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
     color: var(--inchiostro-tenue);
-    border-bottom: 1.5px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
     padding-bottom: 0.4rem;
     margin-bottom: 1rem;
   }
@@ -367,7 +361,7 @@ const base = import.meta.env.BASE_URL;
     justify-content: space-between;
     gap: 1rem;
     margin-top: 3.5rem;
-    border-top: 2px solid var(--linea);
+    border-top: 1px solid var(--linea);
     padding-top: 1.5rem;
   }
   .navi {
@@ -378,6 +372,6 @@ const base = import.meta.env.BASE_URL;
     max-width: 45%;
   }
   .navi.succ { text-align: right; margin-left: auto; }
-  .navi span:last-child { color: var(--rubrica); font-size: 1.1rem; }
-  .navi .maiuscoletto { font-size: 0.75rem; }
+  .navi span:last-child { color: var(--rubrica); font-family: var(--f-titoli); font-size: 1.2rem; }
+  .navi .maiuscoletto { font-size: 0.95rem; }
 </style>

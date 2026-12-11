@@ -4,27 +4,52 @@
    ========================================================================= */
 
 /* ---- Font ----------------------------------------------------------------
-   Playfair Display per i titoli (serif di contrasto, deciso),
    Cinzel per il marchio e il titolo di apertura (capitali epigrafiche,
-   sul modello della colonna Traiana — Trajan non è un font libero),
-   Work Sans per il corpo del testo, i versi e i controlli (sans, pulito). */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+   sul modello della colonna Traiana — Trajan non è un font libero).
+   Cormorant Garamond per i titoli delle pagine e delle sezioni (h1-h4):
+   leggero ed elegante ai corpi grandi.
+   Alegreya per le altre voci "da libro" e Alegreya SC per le etichette: maiuscoletti veri,
+   disegnati, al posto del maiuscolo spaziato. Il menu usa il maiuscoletto
+   della versione senza grazie, Alegreya Sans SC.
+   Il testo (versi e prosa) usa Work Sans, oppure EB Garamond se il lettore
+   sceglie il carattere con grazie (data-font="serif" su <html>): stesso
+   modello rinascimentale dei titoli in Cormorant, ma disegnato per il testo. */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Alegreya+SC:wght@400;500;700&family=Alegreya+Sans+SC:wght@400;500;700&family=Cinzel:wght@500;600;700;900&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+:root {
+  --f-testo: 'Work Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-intestazioni: 'Cormorant Garamond', 'Alegreya', Georgia, serif;
+  --f-titoli: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --f-maiuscoletto: 'Alegreya SC', 'Alegreya', Georgia, serif;
+  --f-menu: 'Alegreya Sans SC', 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+  --f-epigrafe: 'Cinzel', Georgia, serif;
+}
+:root[data-font='serif'] {
+  --f-testo: 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
 
 /* ---- Temi di lettura -----------------------------------------------------
    papiro (chiaro), sepia (caldo), notte (scuro). Impostati via
-   data-theme sull'elemento <html>. Contrasto alto, linee decise. -------- */
+   data-theme sull'elemento <html>.
+   Il colore d'accento (--rubrica: il nome indica il ruolo, non il colore)
+   è un blu lapislazzuli. L'intestazione richiama le volte dipinte
+   d'oltremare (Cappella degli Scrovegni): --cielo per il fondo,
+   --cielo-testo per il testo, --stella per il filetto d'oro. ------------ */
 :root,
 :root[data-theme='papiro'] {
-  --carta: #faf8f2;
-  --carta-alt: #f0ede4;
-  --inchiostro: #141110;
-  --inchiostro-tenue: #5c5044;
-  --rubrica: #b31f14;
-  --rubrica-scura: #8c1810;
-  --oro: #8a6412;
-  --linea: #c7bfae;
-  --ombra: rgba(20, 17, 16, 0.14);
-  --evidenzia: rgba(138, 100, 18, 0.12);
+  --carta: #ffffff;
+  --carta-alt: #f4f4f2;
+  --inchiostro: #1b1a19;
+  --inchiostro-tenue: #5f5b55;
+  --rubrica: #1f4494;
+  --rubrica-scura: #16336f;
+  --oro: #8a6d2f;
+  --cielo: #1c3578;
+  --cielo-testo: #ffffff;
+  --stella: #e3bd5f;
+  --linea: #d9d6cf;
+  --ombra: rgba(27, 26, 25, 0.12);
+  --evidenzia: rgba(31, 68, 148, 0.07);
 }
 
 :root[data-theme='sepia'] {
@@ -32,9 +57,12 @@
   --carta-alt: #ddcba7;
   --inchiostro: #2c2113;
   --inchiostro-tenue: #5e4c33;
-  --rubrica: #a3200f;
-  --rubrica-scura: #7e190c;
+  --rubrica: #1d3f86;
+  --rubrica-scura: #152f66;
   --oro: #765311;
+  --cielo: #1b3271;
+  --cielo-testo: #f8f1df;
+  --stella: #e0b553;
   --linea: #b8a074;
   --ombra: rgba(44, 33, 19, 0.18);
   --evidenzia: rgba(118, 83, 17, 0.2);
@@ -45,9 +73,12 @@
   --carta-alt: #211e17;
   --inchiostro: #f2ead2;
   --inchiostro-tenue: #b3a688;
-  --rubrica: #ff7a5c;
-  --rubrica-scura: #ff6644;
+  --rubrica: #8fb2ff;
+  --rubrica-scura: #b3caff;
   --oro: #e2b64f;
+  --cielo: #13245a;
+  --cielo-testo: #f2ead2;
+  --stella: #d9ae4a;
   --linea: #4a4432;
   --ombra: rgba(0, 0, 0, 0.6);
   --evidenzia: rgba(226, 182, 79, 0.16);
@@ -72,19 +103,28 @@ body {
   background-color: var(--carta);
   background-image: none;
   color: var(--inchiostro);
-  font-family: 'Work Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--f-testo);
   font-size: 1.14rem;
   font-weight: 400;
   line-height: 1.4;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: auto;
-  transition: background-color 0.4s ease, color 0.4s ease;
 }
+
+/* EB Garamond ha un occhio più piccolo di Work Sans: a parità di corpo
+   sembrerebbe più minuto. font-size-adjust allinea le altezze della x. */
+:root[data-font='serif'] body { font-size-adjust: 0.5; line-height: 1.45; }
+:root[data-font='serif'] :is(h1, h2, h3, h4, .maiuscoletto, .marca-titolo) { font-size-adjust: none; }
+
+/* EB Garamond, per i testi marcati lang="la", attiva le forme localizzate
+   latine (OpenType locl), che disegnano la u con la forma epigrafica a V:
+   "Aeneadvm". Il testo di Bailey distingue u e v, quindi le disattiviamo. */
+:lang(la) { font-feature-settings: 'locl' 0; }
 
 /* ---- Titoli ------------------------------------------------------------ */
 h1, h2, h3, h4 {
-  font-family: Georgia, 'Playfair Display', serif;
-  font-weight: 400;
+  font-family: var(--f-intestazioni);
+  font-weight: 500;
   line-height: 1.12;
   color: var(--inchiostro);
   margin-top: 0;
@@ -106,8 +146,8 @@ h3 {
 
 a {
   color: var(--rubrica);
-  text-decoration-color: var(--oro);
-  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
 
@@ -143,14 +183,12 @@ a:hover {
   top: 5rem;
   font-size: 0.9rem;
 }
-.barra-laterale > * + * { margin-top: 1.2rem; }
-
-.riquadro {
-  padding: 1.2rem;
-  border: 1.5px solid var(--linea);
-  border-radius: 6px;
-  background: var(--carta-alt);
+.barra-laterale > * + * {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--linea);
 }
+
 .riquadro > * + * { margin-top: 1.2rem; }
 
 @media (max-width: 800px) {
@@ -164,40 +202,44 @@ a:hover {
 
 /* ---- Capolettera (drop cap) -------------------------------------------- */
 .capolettera::first-letter {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--f-epigrafe);
   float: left;
-  font-size: 4.6rem;
-  line-height: 0.72;
-  padding: 0.1em 0.12em 0 0;
+  font-size: 4.2rem;
+  line-height: 0.8;
+  padding: 0.06em 0.1em 0 0;
   margin-right: 0.04em;
   color: var(--rubrica);
-  font-weight: 700;
+  font-weight: 500;
+}
+/* Dove il browser lo consente (Chrome, Edge, Safari), l'iniziale occupa
+   esattamente due righe e si allinea alla prima, qualunque sia il
+   carattere del testo. Firefox resta sulla versione a float qui sopra. */
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .capolettera::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    padding: 0;
+    margin-right: 0.12em;
+    font-size-adjust: none;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+  }
 }
 
 /* ---- Fregio / ornamento --------------------------------------------------
-   Doppio filetto pieno, non più a sfumatura: un segno netto, non evanescente. */
+   Solo il segno, senza filetti ai lati: un fleuron tipografico. */
 .fregio {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 0.9rem;
   color: var(--rubrica);
-  margin: 2.4rem 0;
-  font-size: 1.1rem;
-}
-
-.fregio::before,
-.fregio::after {
-  content: '';
-  height: 2px;
-  flex: 1;
-  max-width: 8rem;
-  background: var(--inchiostro);
+  margin: 1.8rem 0 2.2rem;
+  font-size: 1rem;
 }
 
 /* ---- Citazione / marginalia -------------------------------------------- */
 blockquote {
-  border-left: 4px solid var(--inchiostro);
+  border-left: 1px solid var(--linea);
   margin-inline: 0;
   padding-left: 1.2rem;
   color: var(--inchiostro-tenue);
@@ -207,10 +249,13 @@ blockquote {
 /* ---- Utility ----------------------------------------------------------- */
 .rubrica { color: var(--rubrica); }
 .tenue { color: var(--inchiostro-tenue); }
+/* Maiuscoletto vero: Alegreya SC disegna le minuscole come maiuscolette,
+   quindi il testo va scritto in maiuscolo/minuscolo normale
+   ("Questo passo" → Q maiuscola, il resto in maiuscoletto). */
 .maiuscoletto {
-  text-transform: uppercase;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--f-maiuscoletto);
+  font-weight: 500;
+  letter-spacing: 0.03em;
 }
 
 .sr-only {
