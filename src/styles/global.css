@@ -162,14 +162,14 @@ a:hover {
 }
 
 .colonna-testo {
-  width: min(46rem, 92vw);
+  width: min(46rem, 100%);
   margin-inline: auto;
 }
 
 /* ---- Layout con barra laterale (menu del sito) -------------------------- */
 .layout-menu {
   display: grid;
-  grid-template-columns: 14rem 1fr;
+  grid-template-columns: 14rem minmax(0, 1fr);
   gap: 3.5rem;
   align-items: start;
   padding-block: 2.5rem;
