@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Fregio from '../components/Fregio.astro';
+import { numeraVersi } from '../lib/versi';
 import { nomiLuoghi, categorieNomi } from '../data/nomi-luoghi';
 
 const passi = (await getCollection('passi', ({ data }) => !data.bozza)).sort(
@@ -28,9 +29,8 @@ function scandisci(
   versoIniziale: number,
   passo: CollectionEntry<'passi'>
 ) {
-  versi.forEach((riga, i) => {
-    const n = versoIniziale + i;
-    for (const match of riga.matchAll(reNome)) {
+  numeraVersi(versi, versoIniziale).forEach(({ testo, n }) => {
+    for (const match of testo.matchAll(reNome)) {
       const chiave = (match[2] ?? match[1]).trim().toLowerCase();
       if (!nomiLuoghi.some((v) => v.chiave === chiave)) {
         throw new Error(

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controllo del testo latino – De rerum natura I-II</title>
+<style>
+  :root {
+    --ink: #222; --muted: #666; --line: #e3ded4; --bg: #fbfaf7;
+    --red: #b3261e; --amber: #a86400; --green: #2e6b3a; --done: #4a6fa5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.55 Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); margin: 0 0 1.5rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .75rem; padding-bottom: .3rem;
+       border-bottom: 2px solid currentColor; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 .count { font-size: .85rem; font-weight: normal; font-family: system-ui, sans-serif; }
+  h2.urgente { color: var(--red); }
+  h2.importante { color: var(--amber); }
+  h2.minore { color: var(--green); }
+  h2.fatto { color: var(--done); }
+  .sintesi { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.25rem; }
+  .sintesi p { margin: .4rem 0; }
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { background: #fff; border: 1px solid var(--line); border-radius: 6px;
+                margin: .6rem 0; padding: .8rem 1rem; }
+  ul.check li.done { opacity: .5; }
+  ul.check li.done .tit { text-decoration: line-through; }
+  .tit .ref { font-weight: normal; }
+  label.head { display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; }
+  input[type=checkbox] { margin-top: .35rem; width: 1.05rem; height: 1.05rem; flex: none; }
+  .tit { font-weight: bold; }
+  .ref { font-family: system-ui, sans-serif; font-size: .78rem; color: var(--muted);
+         border: 1px solid var(--line); border-radius: 3px; padding: 0 .35rem; margin-left: .3rem; white-space: nowrap; }
+  .body { margin: .35rem 0 0 1.75rem; }
+  .body p { margin: .35rem 0; }
+  .la { font-style: italic; }
+  .prop { background: #f4f1ea; border-left: 3px solid var(--line); padding: .4rem .7rem; margin: .4rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0; background: #fff; }
+  td, th { border: 1px solid var(--line); padding: .35rem .6rem; vertical-align: top; text-align: left; }
+  th { font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted); font-weight: normal; }
+  .nota { color: var(--muted); font-size: .92rem; }
+  ul.fatti { margin: .3rem 0; padding-left: 1.2rem; }
+  ul.fatti li { margin: .3rem 0; }
+  .errata { background: #fff6f5; border: 1px solid #f0d0cc; border-radius: 6px; padding: .8rem 1rem; margin-top: 1rem; }
+  button { font: .85rem system-ui, sans-serif; padding: .3rem .7rem; border: 1px solid var(--line);
+           background: #fff; border-radius: 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>Controllo del testo latino: <i>De rerum natura</i> I-II</h1>
+<p class="sub">Confronto con Cyril Bailey, Oxford 1947, vol. I · 19 dicembre 2026 · a sinistra della freccia il sito, a destra Bailey</p>
+<div class="sintesi">
+  <p><strong>Fatto il 19 dicembre 2026.</strong> Il testo latino dei due libri è stato riportato a Bailey, Oxford 1947: lezioni, grafie, ordine dei versi, lacune e punteggiatura. La colonna a sinistra della freccia mostra il testo com'era prima.</p>
+  <p><strong>Resta aperta F8</strong> e, nella traduzione, i punti che seguono ancora il testo precedente: II 749, 805, 926, 1174 e, in misura minore, I 257.</p>
+  <p class="nota">I numeri sono quelli di Bailey, non sempre quelli delle ancore del sito. Le lezioni in A, C e D sono state controllate sulle immagini delle pagine. <button id="reset">Azzera le spunte</button></p>
+</div>
+<h2 class="urgente">A · Refusi sicuri nel latino <span class="count" data-group="a"></span></h2>
+<ul class="check" data-group="a">
+<li id="a1"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">coeuntibus&#x27; guttis</span> → <span class="la">coeuntibu&#x27; guttis</span></span><span class="ref">I 838</span></span></label><div class="body"><p>O l'apostrofo o la s.</p></div></li>
+<li id="a2"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">Sed vanus stolidis haec amplexi quod habent perv</span> → <span class="la">due versi: sed vanus stolidis haec / amplexi quod habent perv</span></span><span class="ref">I 1068-1069</span></span></label><div class="body"><p>Due versi mutili fusi in uno: da qui la numerazione è indietro di uno.</p></div></li>
+<li id="a3"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">et quas; terreno quae corpore</span> → <span class="la">et quasi terreno quae corpore</span></span><span class="ref">I 1085</span></span></label></li>
+<li id="a4"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">nec dare pausa</span> → <span class="la">nec dare pausam</span></span><span class="ref">II 119</span></span></label></li>
+<li id="a5"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">tu opinor</span> → <span class="la">ut opinor</span></span><span class="ref">II 184</span></span></label></li>
+<li id="a6"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">crouorem</span> → <span class="la">cruorem</span></span><span class="ref">II 195</span></span></label></li>
+<li id="a7"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">certam forman</span> → <span class="la">certam formam</span></span><span class="ref">II 379</span></span></label></li>
+<li id="a8"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">nNamque</span> → <span class="la">namque</span></span><span class="ref">II 483</span></span></label></li>
+<li id="a9"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">minimamque quod escit?</span> → <span class="la">quid escit?</span></span><span class="ref">I 619</span></span></label><div class="body"><p>Refuso probabile: Bailey ha <i>quid</i> e non segnala varianti in apparato.</p></div></li>
+<li id="a10"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">quando alit ex alio</span> → <span class="la">alid ex alio</span></span><span class="ref">I 263</span></span></label><div class="body"><p>Refuso probabile: <i>alit</i> è grafia di O<sup>1</sup>, ma altrove (I 1115) il sito ha <i>alid</i>.</p></div></li>
+</ul>
+<h2 class="urgente">B · Parentesi che il browser non mostra <span class="count" data-group="b"></span></h2>
+<ul class="check" data-group="b">
+<li id="b1"><label class="head"><input type="checkbox"><span><span class="tit"><code>&lt;et&gt;</code> sparisce</span><span class="ref">I 289</span></span></label><div class="body"><p>Il browser lo legge come tag: compare «ruitque quidquid». Usare ⟨et⟩.</p></div></li>
+<li id="b2"><label class="head"><input type="checkbox"><span><span class="tit"><code>\&lt;e\&gt;</code></span><span class="ref">I 669</span></span></label><div class="body"><p>Si vede una barra rovesciata e la <i>e</i> sparisce. Usare ⟨e⟩.</p></div></li>
+<li id="b3"><label class="head"><input type="checkbox"><span><span class="tit"><code>\&lt;aliam\&gt;</code></span><span class="ref">I 703</span></span></label><div class="body"><p>Come sopra. Usare ⟨aliam⟩.</p></div></li>
+<li id="b4"><label class="head"><input type="checkbox"><span><span class="tit"><code>&lt;\in illis&gt;</code></span><span class="ref">I 752</span></span></label><div class="body"><p>Resta visibile la barra rovesciata. Usare ⟨in illis⟩.</p></div></li>
+<li id="b5"><label class="head"><input type="checkbox"><span><span class="tit"><code>\[fulmina … videmus.]</code></span><span class="ref">I 769</span></span></label><div class="body"><p>Resta visibile la barra rovesciata iniziale. Togliendola, mettere il verso tra virgolette nello YAML.</p></div></li>
+<li id="b6"><label class="head"><input type="checkbox"><span><span class="tit">Due tipi di uncinate: 〈 〉 (segni cinesi) e ⟨ ⟩</span><span class="ref">vari</span></span></label><div class="body"><p>Uniformare a ⟨ ⟩, ad es. I 996, 1023, 1078; II 85, 104, 210, 249, 252, 305, 331, 422, 428, 439, 512, 543, 1049, 1072.</p></div></li>
+</ul>
+<h2 class="importante">C · Lezioni diverse dal Bailey 1947 – Libro I <span class="count" data-group="c"></span></h2>
+<ul class="check" data-group="c">
+<li id="c1"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">nec tangitur</span> → <span class="la">neque tangitur</span></span><span class="ref">I 49</span></span></label></li>
+<li id="c2"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">pinguis per pabula</span> → <span class="la">pingui per pabula</span></span><span class="ref">I 257</span></span></label><div class="body"><p><i>pinguis</i> è dei codici.</p></div></li>
+<li id="c3"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">incita corpus</span> → <span class="la">incita pontum</span></span><span class="ref">I 271</span></span></label><div class="body"><p><i>pontum</i> è di Marullo. Verificare anche la traduzione.</p></div></li>
+<li id="c4"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">per quas res</span> → <span class="la">per quae res</span></span><span class="ref">I 634</span></span></label><div class="body"><p><i>quas</i> è dei codici.</p></div></li>
+<li id="c5"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">exempto rebus inane</span> → <span class="la">exempto rebus inani</span></span><span class="ref">I 660</span></span></label><div class="body"><p><i>inane</i> è dei codici; al v. 742 il sito ha <i>inani</i>.</p></div></li>
+<li id="c6"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">decedere, abire</span> → <span class="la">discedere, abire</span></span><span class="ref">I 680</span></span></label><div class="body"><p><i>decedere</i> è di Lambino.</p></div></li>
+<li id="c7"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">crearet</span> → <span class="la">crearent</span></span><span class="ref">I 683</span></span></label><div class="body"><p><i>crearet</i> è dei codici.</p></div></li>
+<li id="c8"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">facient</span> → <span class="la">faciunt</span></span><span class="ref">I 747</span></span></label><div class="body"><p><i>facient</i> è dei codici.</p></div></li>
+<li id="c9"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">rursum</span> → <span class="la">rursus</span></span><span class="ref">I 764</span></span></label></li>
+<li id="c10"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">et quodam cum rore</span> → <span class="la">atque ardor cum rore</span></span><span class="ref">I 777</span></span></label><div class="body"><p><i>et quodam</i> è dei codici.</p></div></li>
+<li id="c11"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">tali facto</span> → <span class="la">tali pacto</span></span><span class="ref">I 942</span></span></label><div class="body"><p><i>facto</i> è dei codici, <i>pacto</i> di Heinsius.</p></div></li>
+<li id="c12"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">si iam</span> → <span class="la">si iam ⟨medium sit⟩</span></span><span class="ref">I 1071</span></span></label></li>
+<li id="c13"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">quod in</span> → <span class="la">quod in⟨ane vocamus⟩</span></span><span class="ref">I 1074</span></span></label></li>
+<li id="c14"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">concedere</span> → <span class="la">concedere ⟨debet⟩</span></span><span class="ref">I 1075</span></span></label></li>
+</ul>
+<h2 class="importante">D · Lezioni diverse dal Bailey 1947 – Libro II <span class="count" data-group="d"></span></h2>
+<ul class="check" data-group="d">
+<li id="d1"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">†epicuri† vi … / ornatas armis †itastuas† …</span> → <span class="la">ornatas⟨que⟩ armis statuas … [43] / … et ecum vi … [42]</span></span><span class="ref">II 42-43</span></span></label><div class="body"><p>Bailey inverte i due versi e non usa le croci. Il v. 43a è tra quadre.</p></div></li>
+<li id="d2"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">partibus una</span> → <span class="la">partibus unum</span></span><span class="ref">II 159</span></span></label><div class="body"><p><i>una</i> è di Munro.</p></div></li>
+<li id="d3"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">⟨semper⟩</span> → <span class="la">⟨motu⟩</span></span><span class="ref">II 252</span></span></label><div class="body"><p><i>motu</i> è integrazione di Bailey stesso.</p></div></li>
+<li id="d4"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">posthac</span> → <span class="la">post haec</span></span><span class="ref">II 299</span></span></label></li>
+<li id="d5"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">fulgor ibi</span> → <span class="la">fulgor ubi</span></span><span class="ref">II 325</span></span></label><div class="body"><p><i>ibi</i> è di Marullo.</p></div></li>
+<li id="d6"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">transmittunt</span> → <span class="la">tramittunt</span></span><span class="ref">II 330</span></span></label></li>
+<li id="d7"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">†non quit†</span> → <span class="la">quaerit</span></span><span class="ref">II 356</span></span></label><div class="body"><p>Bailey stampa la propria congettura, senza croci. La nota [2] dice «suggerisce».</p></div></li>
+<li id="d8"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">quique</span> → <span class="la">quidque</span></span><span class="ref">II 372</span></span></label><div class="body"><p><i>quique</i> è di Lachmann.</p></div></li>
+<li id="d9"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">fuat</span> → <span class="la">fluat</span></span><span class="ref">II 383</span></span></label><div class="body"><p><i>fuat</i> è di Faber.</p></div></li>
+<li id="d10"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">quasi aquarum</span> → <span class="la">quod aquarum</span></span><span class="ref">II 453</span></span></label><div class="body"><p><i>quasi</i> è di Haupt.</p></div></li>
+<li id="d11"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">habeto</span> → <span class="la">debet, seguito da lacuna</span></span><span class="ref">II 465</span></span></label><div class="body"><p><i>habeto</i> è di Munro.</p></div></li>
+<li id="d12"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">squalida multa creant admixta dolores</span> → <span class="la">⟨squalida sunt illis⟩ admixta doloris</span></span><span class="ref">II 467</span></span></label><div class="body"><p>Il sito ha il testo di Munro.</p></div></li>
+<li id="d13"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">⟨in⟩ orbe</span> → <span class="la">⟨in⟩ orbi</span></span><span class="ref">II 543</span></span></label></li>
+<li id="d14"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">numini’ divae</span> → <span class="la">numine divae</span></span><span class="ref">II 623</span></span></label></li>
+<li id="d15"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">Phrygios, inter se forte ⟨quod armis⟩</span> → <span class="la">memorant, Phrygias inter si forte catervas</span></span><span class="ref">II 630</span></span></label><div class="body"><p>Il sito ha il testo di Lachmann. Si lega a F3.</p></div></li>
+<li id="d16"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">pleraque dona</span> → <span class="la">pleraque poma</span></span><span class="ref">II 681</span></span></label><div class="body"><p><i>poma</i> è di Bruno. Si lega a F4.</p></div></li>
+<li id="d17"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">mutatur in omnis</span> → <span class="la">mutatur et omnis</span></span><span class="ref">II 749</span></span></label><div class="body"><p>Bailey segna poi una seconda lacuna.</p></div></li>
+<li id="d18"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">curalium</span> → <span class="la">caeruleum</span></span><span class="ref">II 805</span></span></label><div class="body"><p><i>curalium</i> è di Wakefield. La traduzione ha «corallo».</p></div></li>
+<li id="d19"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">opus esse colore</span> → <span class="la">opus esse colores</span></span><span class="ref">II 815</span></span></label><div class="body"><p><i>colore</i> è dei codici.</p></div></li>
+<li id="d20"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">quoad licet</span> → <span class="la">quod licet</span></span><span class="ref">II 850</span></span></label><div class="body"><p><i>quoad</i> è di Lambino.</p></div></li>
+<li id="d21"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">propterea tandem</span> → <span class="la">propter eandem ⟨rem⟩</span></span><span class="ref">II 854</span></span></label><div class="body"><p>Il sito ha il testo di Marullo.</p></div></li>
+<li id="d22"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">aut simili</span> → <span class="la">aut similes</span></span><span class="ref">II 909</span></span></label><div class="body"><p><i>simili</i> è di Lachmann.</p></div></li>
+<li id="d23"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">quod vidimus ante</span> → <span class="la">quo fugimus ante</span></span><span class="ref">II 926</span></span></label><div class="body"><p><i>vidimus</i> è di Purmann.</p></div></li>
+<li id="d24"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">posse a non sensu</span> → <span class="la">posse ex non sensu</span></span><span class="ref">II 932</span></span></label></li>
+<li id="d25"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">convenienti</span> → <span class="la">convenientis</span></span><span class="ref">II 941</span></span></label><div class="body"><p><i>convenienti</i> è di Lambino.</p></div></li>
+<li id="d26"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">eicit</span> → <span class="la">eiecit</span></span><span class="ref">II 951</span></span></label></li>
+<li id="d27"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">interimit</span> → <span class="la">interemit</span></span><span class="ref">II 1002</span></span></label></li>
+<li id="d28"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">factus, ut ipsa</span> → <span class="la">factus, et ipsa</span></span><span class="ref">II 1058</span></span></label><div class="body"><p><i>ut</i> è di Munro. Si lega a F5.</p></div></li>
+<li id="d29"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">donec</span> → <span class="la">donique</span></span><span class="ref">II 1116</span></span></label></li>
+<li id="d30"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">caelumque</span> → <span class="la">saeclumque</span></span><span class="ref">II 1169</span></span></label><div class="body"><p>Si lega a F1.</p></div></li>
+<li id="d31"><label class="head"><input type="checkbox"><span><span class="tit"><span class="la">†scopulum†</span> → <span class="la">capulum</span></span><span class="ref">II 1174</span></span></label><div class="body"><p>Si lega a F2.</p></div></li>
+</ul>
+<h2 class="importante">E · Lacune e versi secondari <span class="count" data-group="e"></span></h2>
+<ul class="check" data-group="e">
+<li id="e1"><label class="head"><input type="checkbox"><span><span class="tit">Manca il segno di lacuna dopo <span class="la">… alit auget</span></span><span class="ref">I 873/875</span></span></label><div class="body"><p>La nota [2] dice già che Bailey la suppone.</p></div></li>
+<li id="e2"><label class="head"><input type="checkbox"><span><span class="tit">Manca il segno di lacuna dopo <span class="la">immoderatum</span></span><span class="ref">I 1013/1014</span></span></label><div class="body"><p>La nota [1] la menziona, ma il testo prosegue senza ⟨...⟩.</p></div></li>
+<li id="e3"><label class="head"><input type="checkbox"><span><span class="tit">Manca il segno di lacuna</span><span class="ref">II 465/466</span></span></label></li>
+<li id="e4"><label class="head"><input type="checkbox"><span><span class="tit">Manca la seconda lacuna</span><span class="ref">II 749/750</span></span></label></li>
+<li id="e5"><label class="head"><input type="checkbox"><span><span class="tit">Il sito ha ⟨...⟩, Bailey 1947 nessun asterisco</span><span class="ref">II 600/601</span></span></label><div class="body"><p>Si lega a F6.</p></div></li>
+<li id="e6"><label class="head"><input type="checkbox"><span><span class="tit">Il sito ha ⟨...⟩, Bailey 1947 nessun asterisco</span><span class="ref">II 681/682</span></span></label><div class="body"><p>La lacuna cade se si legge <i>poma</i>.</p></div></li>
+<li id="e7"><label class="head"><input type="checkbox"><span><span class="tit">Versi che Bailey stampa tra quadre, assenti nel sito</span><span class="ref">II 636 e 1020</span></span></label><div class="body"><p><i>[armat et in numerum pernice chorea]</i> e <i>[intervalla vias conexus pondera plagas]</i>. In I 769 il sito il verso espunto lo conserva: conviene un criterio unico.</p></div></li>
+</ul>
+<h2 class="urgente">F · Note che attribuiscono a Bailey ciò che il 1947 non ha <span class="count" data-group="f"></span></h2>
+<ul class="check" data-group="f">
+<li id="f1"><label class="head"><input type="checkbox"><span><span class="tit">«Bailey stampa <span class="la">caelumque</span>»</span><span class="ref">II 1169</span></span></label><div class="body"><p>Stampa <i>saeclumque</i>. Inoltre la nota ha come lemma <i>saeclumque</i>, mentre il testo del sito ha <i>caelumque</i>.</p></div></li>
+<li id="f2"><label class="head"><input type="checkbox"><span><span class="tit">«Bailey stampa tra croci la lezione di O»</span><span class="ref">II 1174</span></span></label><div class="body"><p>Stampa <i>ad capulum</i>, senza croci.</p></div></li>
+<li id="f3"><label class="head"><input type="checkbox"><span><span class="tit">«Bailey stampa il testo di Lachmann»</span><span class="ref">II 630</span></span></label><div class="body"><p>Stampa quello di Diels (<i>Phrygias … si … catervas</i>).</p></div></li>
+<li id="f4"><label class="head"><input type="checkbox"><span><span class="tit">«<span class="la">dona</span>, lezione che Bailey stampa segnando una lacuna»</span><span class="ref">II 681</span></span></label><div class="body"><p>Stampa <i>poma</i>, senza lacuna.</p></div></li>
+<li id="f5"><label class="head"><input type="checkbox"><span><span class="tit">«Bailey stampa <span class="la">ut</span>, congettura di Munro»</span><span class="ref">II 1058</span></span></label><div class="body"><p>Stampa <i>et</i>, cioè la lezione che segui nella traduzione.</p></div></li>
+<li id="f6"><label class="head"><input type="checkbox"><span><span class="tit">«Bailey lo segnala con l'asterisco»</span><span class="ref">II 600/601</span></span></label><div class="body"><p>Nel testo del 1947 l'asterisco non c'è.</p></div></li>
+<li id="f7"><label class="head"><input type="checkbox"><span><span class="tit">«Bailey, seguendo Lachmann, non lo stampa»</span><span class="ref">II 1020</span></span></label><div class="body"><p>Lo stampa tra parentesi quadre.</p></div></li>
+<li id="f8"><label class="head"><input type="checkbox"><span><span class="tit">Piropo e corallo «come osserva Bailey»</span><span class="ref">II 805</span></span></label><div class="body"><p>Nel testo Bailey ha <i>caeruleum</i>: controllare sul commento (vol. II, che non ho potuto vedere).</p></div></li>
+</ul>
+<h2 class="minore">G · Differenze solo grafiche <span class="count" data-group="g"></span></h2>
+<ul class="check" data-group="g">
+<li id="g1"><label class="head"><input type="checkbox"><span><span class="tit">Decidere se uniformare alla grafia del 1947</span><span class="ref">tutto</span></span></label><div class="body"><p>Nessuna cambia il senso; si possono correggere in blocco.</p></div></li>
+<li id="g2"><label class="head"><input type="checkbox"><span><span class="tit">Parole separate: quod cumque, quae cumque, qui cumque, ubi cumque, super est, qua propter, ni mirum, ante acta, tam quam, vel uti, circum fusa, qua nam, post hac, ne quid, si quis, rare fieri</span><span class="ref"></span></span></label><div class="body"><p>I 39, 50, 127, 177, 225, 233-234, 334, 368, 398, 433, 440, 449, 470, 524, 542, 557, 561, 596, 603, 648, 668-670, 683, 708, 737, 780, 814, 867, 915, 921, 936, 969, 980. Bailey le unisce; nel Libro II anche il sito.</p></div></li>
+<li id="g3"><label class="head"><input type="checkbox"><span><span class="tit">nihil, nihilo, nihilum → nil, nilo, nilum</span><span class="ref"></span></span></label><div class="body"><p>I 48, 159, 180, 216, 248, 266, 359, 430, 497, 516, 541, 554, 630, 652, 668, 756, 757, 791, 858, 963.</p></div></li>
+<li id="g4"><label class="head"><input type="checkbox"><span><span class="tit">Prefissi non assimilati (inritat, inmortali, inpellere, adtenuari, conlidi, inmutabilis, inbecilla, inmixtas, inmixta, inprovida; submittere, opteritur)</span><span class="ref"></span></span></label><div class="body"><p>I 70, 79, 193, 236, 303, 317, 532, 591, 847, 877, 895, 939. Al v. 591 Bailey ha <i>immutabili’</i>.</p></div></li>
+<li id="g5"><label class="head"><input type="checkbox"><span><span class="tit">existere, extat, extent → exs-</span><span class="ref"></span></span></label><div class="body"><p>I 198, 525, 587, 601, 625.</p></div></li>
+<li id="g6"><label class="head"><input type="checkbox"><span><span class="tit">Accusativi e nominativi in -is/-es</span><span class="ref"></span></span></label><div class="body"><p>I 12 volucres, 132 mentis, 209 meliores, 255 urbis, 261 mentis, 305 vestes, 889 frondisque, 912 e 914 ignis; II 878 vires.</p></div></li>
+<li id="g7"><label class="head"><input type="checkbox"><span><span class="tit">quicque → quidque</span><span class="ref"></span></span></label><div class="body"><p>I 191, 215, 775.</p></div></li>
+<li id="g8"><label class="head"><input type="checkbox"><span><span class="tit">volgi, volgus, aevom, haut → vulgi, vulgus, aevum, haud</span><span class="ref"></span></span></label><div class="body"><p>I 315, 424, 427, 583, 945.</p></div></li>
+<li id="g9"><label class="head"><input type="checkbox"><span><span class="tit">Singole nel Libro I</span><span class="ref"></span></span></label><div class="body"><p>34 reicit, 412 fontibu’, 476 Troianis, 544 genitum est, 1113 materiai.</p></div></li>
+<li id="g10"><label class="head"><input type="checkbox"><span><span class="tit">Singole nel Libro II</span><span class="ref"></span></span></label><div class="body"><p>358 querellis; 402, 451, 458, 466 rutundis; 416 scaena; 477 quom; 955 relicui; 960 qua re; 1131 robor. In 318, 439 e 885 c'è uno spazio prima di <i>que</i>.</p></div></li>
+</ul>
+</main>
+<script>
+  const KEY = 'controllo-latino-1-2-v2';
+  const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const items = document.querySelectorAll('ul.check li');
+  function counts() {
+    document.querySelectorAll('h2 .count').forEach(c => {
+      const lis = document.querySelectorAll(`ul[data-group="${c.dataset.group}"] li`);
+      const done = [...lis].filter(l => l.classList.contains('done')).length;
+      c.textContent = `${done}/${lis.length}`;
+    });
+  }
+  items.forEach(li => {
+    li.querySelector('.tit').insertAdjacentHTML('afterbegin', `<span class="ref" style="margin:0 .4rem 0 0">${li.id.toUpperCase()}</span>`);
+    const cb = li.querySelector('input');
+    cb.checked = state[li.id] ?? /^([abcdeg]\d+|f[1-7])$/.test(li.id);
+    li.classList.toggle('done', cb.checked);
+    cb.addEventListener('change', () => {
+      state[li.id] = cb.checked;
+      li.classList.toggle('done', cb.checked);
+      localStorage.setItem(KEY, JSON.stringify(state));
+      counts();
+    });
+  });
+  document.getElementById('reset').onclick = () => {
+    localStorage.removeItem(KEY);
+    items.forEach(li => { li.querySelector('input').checked = false; li.classList.remove('done'); });
+    counts();
+  };
+  counts();
+</script>
+</body>
+</html>

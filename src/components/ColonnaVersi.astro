@@ -35,7 +35,13 @@
  *   e dei luoghi). Va attivato solo su una copia di ogni verso per pagina, per
  *   evitare id duplicati (es. non sulla vista "Testo a fronte", che ripete gli
  *   stessi versi già presenti nelle schede IT/LT).
+ *
+ * Numerazione — calcolata da numeraVersi (src/lib/versi.ts): le righe di lacuna
+ *   "⟨...⟩" non contano come versi; "{=N}" fissa il numero del verso a N quando
+ *   la numerazione tradizionale salta.
  */
+import { numeraVersi } from '../lib/versi';
+
 interface Props {
   versi: string[];
   versoIniziale?: number;
@@ -57,19 +63,12 @@ const {
 
 const base = import.meta.env.BASE_URL;
 
-// {…} opzionale all'inizio del verso: cattura l'etichetta (numero, o testo
-// libero come "15 (14)" per un verso trasposto) e il testo rimanente.
-const reMarcatore = /^\{([^}]+)\}([\s\S]*)$/;
 // [n] in un punto qualsiasi del verso: richiamo a una nota a piè di colonna.
 const reNota = /\[(\d+)\]/g;
 // [[Testo]] o [[Testo|chiave]]: marcatore per l'indice dei nomi e dei luoghi.
 const reNome = /\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g;
 // [testo](url) nelle note: link in stile markdown dentro il testo HTML della nota.
 const reLink = /\[([^\]]+)\]\(([^)]+)\)/g;
-// Marcatore di verso aggiuntivo non numerato (es. "43a"): numero+lettera,
-// senza spazi né parentesi, a differenza di "15 (14)" o "5".
-const reVersoAggiuntivo = /^\d+[a-zA-Z]$/;
-
 function conRichiami(testo: string): string {
   return testo.replace(
     reNota,
@@ -94,27 +93,18 @@ function conLink(testo: string): string {
 
 <ol class:list={['versi', classe]} lang={lingua} start={versoIniziale}>
   {(() => {
-    let versoAuto = versoIniziale - 1;
-    return versi.map((riga, i) => {
-      const match = riga.match(reMarcatore);
-      const marcatore: string | null = match ? match[1] : null;
-      const testo = conRichiami(conNomi(match ? match[2].trimStart() : riga));
-
-      // Un verso aggiuntivo (es. "{43a}") non fa avanzare la numerazione:
-      // i versi successivi restano allineati alla numerazione tradizionale.
-      const versoAggiuntivo = marcatore !== null && reVersoAggiuntivo.test(marcatore.trim());
-      if (!versoAggiuntivo) versoAuto += 1;
-      const n = versoAuto;
+    return numeraVersi(versi, versoIniziale).map(({ testo: grezzo, marcatore, n, ancora }) => {
+      const testo = conRichiami(conNomi(grezzo));
       // Latino: numero automatico ogni 5 versi, salvo marcatore esplicito
       // (es. verso trasposto: "{15 (14)}").
       // Italiano: numero editoriale solo sui versi contrassegnati con {…}.
       const numeroMargine: string | number | null = mostraNumeri
-        ? (marcatore ?? (n % 5 === 0 ? n : null))
+        ? (marcatore ?? (ancora !== null && n % 5 === 0 ? n : null))
         : marcatore;
 
       return (
         <li
-          id={ancore ? `v-${lingua}-${versoAggiuntivo ? marcatore : n}` : undefined}
+          id={ancore && ancora !== null ? `v-${lingua}-${ancora}` : undefined}
           class:list={['verso', { 'ref-latino': !mostraNumeri && marcatore !== null }]}
         >
           <span class="numero" aria-hidden="true">
