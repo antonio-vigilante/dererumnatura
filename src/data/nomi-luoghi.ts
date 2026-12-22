@@ -61,6 +61,7 @@ export const nomiLuoghi: VoceNome[] = [
   { chiave: 'saturno', etichetta: 'Saturno', tipo: 'divinita' },
   { chiave: 'cerere', etichetta: 'Cerere', tipo: 'divinita' },
   { chiave: 'bacco', etichetta: 'Bacco', tipo: 'divinita' },
+  { chiave: 'favonio', etichetta: 'Favonio', tipo: 'divinita', nota: 'vento primaverile di ponente' },
   { chiave: 'cureti', etichetta: 'Cureti', tipo: 'divinita' },
   { chiave: 'galli', etichetta: 'Galli', tipo: 'persona', nota: 'sacerdoti della Grande Madre' },
   { chiave: 'ida', etichetta: 'Ida', tipo: 'luogo' },
