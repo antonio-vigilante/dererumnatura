@@ -17,8 +17,10 @@ const romano = ['I', 'II', 'III', 'IV', 'V', 'VI'][libro - 1];
 const ordinale = ordinali[libro - 1];
 if (!ordinale) throw new Error('Indicare il numero del libro, da 1 a 6');
 
-// DOI assegnati da Zenodo, per numero di libro.
-const DOI = { 2: '10.5281/zenodo.25524306' }[libro] ?? '';
+// Anno di pubblicazione e DOI assegnati da Zenodo, per numero di libro.
+const ANNO = { 1: 2025, 2: 2026 }[libro] ?? new Date().getFullYear();
+const RIVEDUTA = { 1: 2026 }[libro]; // anno della revisione, se c'è
+const DOI = { 1: '10.5281/zenodo.25525313', 2: '10.5281/zenodo.25524306' }[libro] ?? '';
 
 const cartella = path.resolve('src/content/passi');
 const passi = fs
@@ -67,6 +69,7 @@ function inline(testo) {
     virgolette(
       testo
         .replace(/<(em|i)>([\s\S]*?)<\/\1>/g, '*$2*')
+        .replace(/(^|[\s(“"])_([^_\n]+)_(?=$|[\s),.;:”"])/g, '$1*$2*')
         .replace(/<sup>([\s\S]*?)<\/sup>/g, (_, x) => push(`\\textsuperscript{${esc(x)}}`)),
     )
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, et, url) => {
@@ -87,6 +90,7 @@ function inline(testo) {
 function guida(corpo) {
   return corpo
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\n(?=\d+\.\s)/g, '\n\n') // ogni punto di un elenco è un capoverso
     .split(/\n{2,}/)
     .map((b) => b.trim())
     .filter(Boolean)
@@ -285,13 +289,13 @@ const tex = String.raw`% Generato da scripts/genera-pdf.mjs: non modificare a ma
 {\titoli\itshape\large\color{tenue}De rerum natura\par}\vspace{10mm}
 {\epigrafe\fontsize{12.5}{15}\selectfont LIBRO ${ordinale.toUpperCase()}\par}\vspace{12mm}
 {\titoli\large Traduzione e Guida alla lettura\\[2pt]di Antonio Vigilante\par}
-\vfill\atomo{.26}\par\vspace{7mm}{\titoli Zenodo 2026\par}\vspace*{4mm}}
+\vfill\atomo{.26}\par\vspace{7mm}{\titoli Zenodo ${ANNO}\par}\vspace*{4mm}}
 \clearpage
 
 % Colophon
 \thispagestyle{empty}\vspace*{\fill}
 {\small\noindent Licenza Creative Commons BY-SA 4.0\par\medskip
-\noindent Zenodo\\DOI: ${DOI ? `\\href{https://doi.org/${DOI}}{${esc(DOI)}}` : '{\\color{tenue}[da aggiungere]}'}\\2026\par\medskip
+\noindent Zenodo\\DOI: ${DOI ? `\\href{https://doi.org/${DOI}}{${esc(DOI)}}` : '{\\color{tenue}[da aggiungere]}'}\\${RIVEDUTA ? `Prima versione: ${ANNO}. Revisione: ${RIVEDUTA}` : ANNO}\par\medskip
 \noindent Testo latino: Cyril Bailey, Oxford 1947.\par\medskip
 \noindent In copertina: \emph{Tellus Mater}, rilievo dell’Ara Pacis, Roma. Elaborazione grafica.\par}
 
