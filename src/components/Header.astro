@@ -1,24 +1,8 @@
 ---
-import FiligranaLettere from './FiligranaLettere.astro';
-import FiligranaAtomi from './FiligranaAtomi.astro';
-import FiligranaClinamen from './FiligranaClinamen.astro';
-
 const base = import.meta.env.BASE_URL;
-
-/**
- * Tre filigrane possibili per l'intestazione (vedi i rispettivi componenti).
- * Sono tutte nella pagina; quella visibile dipende da data-filigrana
- * su <html>. In prova: ?filigrana=clinamen, ?filigrana=atomi o
- * ?filigrana=lettere nell'indirizzo
- * cambia la scelta, che resta salvata nel browser (localStorage).
- */
-const filigranaPredefinita = 'clinamen';
 ---
 
 <header class="sito no-stampa">
-  <FiligranaLettere />
-  <FiligranaAtomi />
-  <FiligranaClinamen />
   <div class="contenitore barra">
     <a class="marca" href={base}>
       <span class="marca-titolo">De Rerum Natura</span>
@@ -37,19 +21,6 @@ const filigranaPredefinita = 'clinamen';
     </p>
   </div>
 </header>
-
-<script is:inline define:vars={{ filigranaPredefinita }}>
-  (function () {
-    const html = document.documentElement;
-    let scelta = filigranaPredefinita;
-    try {
-      const daUrl = new URLSearchParams(location.search).get('filigrana');
-      if (daUrl === 'clinamen' || daUrl === 'atomi' || daUrl === 'lettere') localStorage.setItem('drn-filigrana', daUrl);
-      scelta = localStorage.getItem('drn-filigrana') || scelta;
-    } catch (e) {}
-    html.setAttribute('data-filigrana', scelta);
-  })();
-</script>
 
 <script is:inline>
   (function () {
@@ -73,21 +44,6 @@ const filigranaPredefinita = 'clinamen';
     position: sticky;
     top: 0;
     z-index: 20;
-    overflow: hidden;
-  }
-
-  /* Area comune alle filigrane (definite nei rispettivi componenti). */
-  header.sito :global(.filigrana) {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    user-select: none;
-  }
-  /* Le filigrane vivono nei loro componenti: qui solo la scelta. */
-  :global(html:not([data-filigrana='lettere'])) :global(.filigrana-lettere),
-  :global(html:not([data-filigrana='atomi'])) :global(.filigrana-atomi),
-  :global(html:not([data-filigrana='clinamen'])) :global(.filigrana-clinamen) {
-    display: none;
   }
 
   .barra {
@@ -149,8 +105,6 @@ const filigranaPredefinita = 'clinamen';
   }
 
   @media (max-width: 800px) {
-    /* Su schermo stretto solo il fondo blu, senza filigrana. */
-    header.sito :global(.filigrana) { display: none; }
     .hamburger { display: flex; margin-left: auto; }
     .segnaposto { display: none; }
   }
